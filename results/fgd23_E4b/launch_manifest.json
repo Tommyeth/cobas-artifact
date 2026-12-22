@@ -1,0 +1,33 @@
+{
+  "experiment": "E4b",
+  "split": "confirm_b",
+  "workloads": [
+    "cpu037",
+    "cpu072",
+    "cpu235",
+    "cpu300",
+    "gpushare20",
+    "gpuspec05"
+  ],
+  "arms": [
+    "S06p-FGD-online",
+    "S07-CoBAS-k16-online",
+    "R09-CoBAS-R"
+  ],
+  "seeds": [
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61
+  ],
+  "n_jobs": 180,
+  "workers": 5,
+  "start_utc": "2026-11-27T11:54:21Z",
+  "host": "data"
+}

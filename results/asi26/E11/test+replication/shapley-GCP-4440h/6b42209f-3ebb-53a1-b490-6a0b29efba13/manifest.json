@@ -1,0 +1,48 @@
+{
+  "arm": "shapley-GCP-4440h",
+  "dataset": "asi26",
+  "end_utc": "2026-11-27T10:59:29Z",
+  "exit_code": 0,
+  "experiment": "E11",
+  "metrics": [
+    {
+      "name": "shapley_share_G_4G_48C",
+      "provenance": "observed+hypothetical-relaxation",
+      "unit": "1",
+      "value": 0.14893283061168855
+    },
+    {
+      "name": "shapley_share_C_4G_48C",
+      "provenance": "observed+hypothetical-relaxation",
+      "unit": "1",
+      "value": 0.11120190587962106
+    },
+    {
+      "name": "shapley_share_P_4G_48C",
+      "provenance": "observed+hypothetical-relaxation",
+      "unit": "1",
+      "value": 0.7398652635086903
+    },
+    {
+      "name": "shapley_share_G_8G_96C",
+      "provenance": "observed+hypothetical-relaxation",
+      "unit": "1",
+      "value": 0.17264926689034335
+    },
+    {
+      "name": "shapley_share_C_8G_96C",
+      "provenance": "observed+hypothetical-relaxation",
+      "unit": "1",
+      "value": 0.1256145181998925
+    },
+    {
+      "name": "shapley_share_P_8G_96C",
+      "provenance": "observed+hypothetical-relaxation",
+      "unit": "1",
+      "value": 0.701736214909764
+    }
+  ],
+  "run_id": "6b42209f-3ebb-53a1-b490-6a0b29efba13",
+  "schema_version": 1,
+  "split": "test+replication"
+}

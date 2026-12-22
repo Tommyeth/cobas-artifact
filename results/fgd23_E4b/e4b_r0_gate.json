@@ -1,0 +1,35 @@
+{
+  "gate_id": "e4b_r0",
+  "pass": true,
+  "checks": [
+    {
+      "workload": "default",
+      "arm": "S06p-FGD-online",
+      "seed": 42,
+      "pass": true,
+      "bit_exact_curve": true,
+      "m1_fresh": 95.219,
+      "m1_frozen": 95.219,
+      "d_m1_pp": 0.0,
+      "x130_fresh": 95.3,
+      "x130_frozen": 95.3,
+      "d_x130_pp": 0.0,
+      "tol_pp": 0.05
+    },
+    {
+      "workload": "default",
+      "arm": "S07-CoBAS-k16-online",
+      "seed": 42,
+      "pass": true,
+      "bit_exact_curve": true,
+      "m1_fresh": 95.4106,
+      "m1_frozen": 95.4106,
+      "d_m1_pp": 0.0,
+      "x130_fresh": 95.46,
+      "x130_frozen": 95.46,
+      "d_x130_pp": 0.0,
+      "tol_pp": 0.05
+    }
+  ],
+  "elapsed_s": 582.2
+}

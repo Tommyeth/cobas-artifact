@@ -1,0 +1,8 @@
+{
+  "cell": "cell_h",
+  "n_instance_event_shards": 1210,
+  "n_intervals_sampled": 3954004,
+  "n_machines": 11592,
+  "extract_keep_per_mille": 20,
+  "elapsed_s": 60.4
+}

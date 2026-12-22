@@ -1,0 +1,30 @@
+{
+  "arm": "coarsening-validation",
+  "dataset": "pai20",
+  "end_utc": "2026-11-27T10:21:48Z",
+  "exit_code": 0,
+  "experiment": "E1c",
+  "metrics": [
+    {
+      "name": "t1_cpu_only_blocked_idle_gpu_share_4G48C",
+      "provenance": "observed+derived",
+      "unit": "1",
+      "value": 0.03903944980043236
+    },
+    {
+      "name": "v3p_central_ratio_to_truth_4G48C",
+      "provenance": "reconstructed+estimated",
+      "unit": "1",
+      "value": 0.9227860196637964
+    },
+    {
+      "name": "pi_hat_asi_style_train",
+      "provenance": "observed+derived",
+      "unit": "1",
+      "value": 0.28870990954319786
+    }
+  ],
+  "run_id": "9ffe064f-742e-563e-bfde-b8f1ba1d9f57",
+  "schema_version": 1,
+  "split": "test"
+}

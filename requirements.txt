@@ -1,0 +1,12 @@
+# Versions used for the public Python 3.12 artifact checks.
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+matplotlib==3.11.2
+pyyaml==6.0.5
+duckdb==2.0.1
+pyarrow==27.0.0
+ortools==9.15.6755
+pypdf==7.4.2
+pytest==9.2.0
+zstandard==0.26.0

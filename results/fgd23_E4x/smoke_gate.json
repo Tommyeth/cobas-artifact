@@ -1,0 +1,4 @@
+{"prereg": "PREREG_E4X.md section 4", "judged_utc": "2026-11-28T11:33:00Z", "smoke_runs_done": 15, "fatal_invariants": 0, "prior_max_idx_violations": 0,
+ "unshuffled_run_recorded_shuffle_false": true, "warnings": {"gpu_milli_overcommit": {"R01-FGD-cosSim": 1, "R04-FGD-randomVictim": 1}},
+ "x8_cost_gate": {"S07r4_rollout4_wall_s": 8830, "S07r16_rollout16_wall_s": 35580, "limit_s": 14400, "decision": "drop top-16 (S07r16); keep top-4 (S07r4)"},
+ "note": "smoke M1 values were not used to change any configuration"}

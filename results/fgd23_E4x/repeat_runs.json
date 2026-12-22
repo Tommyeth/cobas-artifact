@@ -1,0 +1,833 @@
+{
+ "n_pairs": 52,
+ "n_identical": 17,
+ "n_different": 35,
+ "abs_diff_pp_max": 0.2429,
+ "abs_diff_pp_median_among_different": 0.0235,
+ "arms_with_a_difference": [
+  "N02-CoBAS-k16-all1523",
+  "N10-CoBAS-R-all1523",
+  "R01-FGD-cosSim",
+  "R02-FGD-fragOnePod",
+  "R03-FGD-fragMultiPod",
+  "R04-FGD-randomVictim",
+  "R09-CoBAS-R",
+  "S06-FGD-oracle",
+  "S06p-FGD-online",
+  "S07-CoBAS-k16-online",
+  "S07k4-CoBAS-k4-online",
+  "S07kinf-CoBAS-kinf-online",
+  "S07m-CoBAS-k16-memInCap",
+  "S07o-CoBAS-k16-oracle",
+  "S08-CoBAS-noJoint-online",
+  "S10-CoBAS-k1-online"
+ ],
+ "by_arm": {
+  "N01-FGD-all1523": {
+   "identical": 1,
+   "different": 0
+  },
+  "N02-CoBAS-k16-all1523": {
+   "identical": 1,
+   "different": 1
+  },
+  "N10-CoBAS-R-all1523": {
+   "identical": 0,
+   "different": 1
+  },
+  "R03-FGD-fragMultiPod": {
+   "identical": 0,
+   "different": 1
+  },
+  "S08-CoBAS-noJoint-online": {
+   "identical": 1,
+   "different": 1
+  },
+  "S10-CoBAS-k1-online": {
+   "identical": 0,
+   "different": 1
+  },
+  "S17-TetrisMem": {
+   "identical": 1,
+   "different": 0
+  },
+  "R01-FGD-cosSim": {
+   "identical": 3,
+   "different": 2
+  },
+  "R02-FGD-fragOnePod": {
+   "identical": 0,
+   "different": 2
+  },
+  "R04-FGD-randomVictim": {
+   "identical": 1,
+   "different": 1
+  },
+  "S07k4-CoBAS-k4-online": {
+   "identical": 1,
+   "different": 1
+  },
+  "S07k64-CoBAS-k64-online": {
+   "identical": 1,
+   "different": 0
+  },
+  "S07kinf-CoBAS-kinf-online": {
+   "identical": 0,
+   "different": 3
+  },
+  "S06-FGD-oracle": {
+   "identical": 0,
+   "different": 4
+  },
+  "S07o-CoBAS-k16-oracle": {
+   "identical": 0,
+   "different": 2
+  },
+  "R09-CoBAS-R": {
+   "identical": 1,
+   "different": 3
+  },
+  "S06p-FGD-online": {
+   "identical": 1,
+   "different": 4
+  },
+  "S07-CoBAS-k16-online": {
+   "identical": 4,
+   "different": 5
+  },
+  "S07m-CoBAS-k16-memInCap": {
+   "identical": 1,
+   "different": 3
+  }
+ },
+ "pairs": [
+  {
+   "job_key": "E4b/confirm_b/N01-FGD-all1523/gpuspec05/58",
+   "arm": "N01-FGD-all1523",
+   "workload": "gpuspec05",
+   "seed": 58,
+   "hosts": [
+    "ssh-host-d",
+    "local-host-a"
+   ],
+   "identical_curve": true,
+   "m1_first": 94.7929,
+   "m1_second": 94.7929,
+   "diff_pp": 0.0
+  },
+  {
+   "job_key": "E4b/confirm_b/N02-CoBAS-k16-all1523/cpu235/59",
+   "arm": "N02-CoBAS-k16-all1523",
+   "workload": "cpu235",
+   "seed": 59,
+   "hosts": [
+    "ssh-host-c",
+    "local-host-a"
+   ],
+   "identical_curve": true,
+   "m1_first": 95.369,
+   "m1_second": 95.369,
+   "diff_pp": 0.0
+  },
+  {
+   "job_key": "E4b/confirm_b/N02-CoBAS-k16-all1523/gpuspec05/52",
+   "arm": "N02-CoBAS-k16-all1523",
+   "workload": "gpuspec05",
+   "seed": 52,
+   "hosts": [
+    "ssh-host-b",
+    "ssh-host-d"
+   ],
+   "identical_curve": false,
+   "m1_first": 95.4784,
+   "m1_second": 95.51,
+   "diff_pp": 0.0316
+  },
+  {
+   "job_key": "E4b/confirm_b/N10-CoBAS-R-all1523/cpu072/61",
+   "arm": "N10-CoBAS-R-all1523",
+   "workload": "cpu072",
+   "seed": 61,
+   "hosts": [
+    "ssh-host-b",
+    "ssh-host-d"
+   ],
+   "identical_curve": false,
+   "m1_first": 95.4932,
+   "m1_second": 95.4971,
+   "diff_pp": 0.0039
+  },
+  {
+   "job_key": "E4b/confirm_b/R03-FGD-fragMultiPod/gpushare20/57",
+   "arm": "R03-FGD-fragMultiPod",
+   "workload": "gpushare20",
+   "seed": 57,
+   "hosts": [
+    "ssh-host-c",
+    "local-host-a"
+   ],
+   "identical_curve": false,
+   "m1_first": 96.3871,
+   "m1_second": 96.3871,
+   "diff_pp": 0.0
+  },
+  {
+   "job_key": "E4b/confirm_b/S08-CoBAS-noJoint-online/cpu037/57",
+   "arm": "S08-CoBAS-noJoint-online",
+   "workload": "cpu037",
+   "seed": 57,
+   "hosts": [
+    "ssh-host-d",
+    "ssh-host-b"
+   ],
+   "identical_curve": false,
+   "m1_first": 93.5874,
+   "m1_second": 93.5742,
+   "diff_pp": -0.0132
+  },
+  {
+   "job_key": "E4b/confirm_b/S10-CoBAS-k1-online/cpu037/57",
+   "arm": "S10-CoBAS-k1-online",
+   "workload": "cpu037",
+   "seed": 57,
+   "hosts": [
+    "ssh-host-d",
+    "ssh-host-c"
+   ],
+   "identical_curve": false,
+   "m1_first": 95.1084,
+   "m1_second": 95.0881,
+   "diff_pp": -0.0203
+  },
+  {
+   "job_key": "E4b/confirm_b/S17-TetrisMem/cpu235/52",
+   "arm": "S17-TetrisMem",
+   "workload": "cpu235",
+   "seed": 52,
+   "hosts": [
+    "ssh-host-c",
+    "local-host-a"
+   ],
+   "identical_curve": true,
+   "m1_first": 89.3332,
+   "m1_second": 89.3332,
+   "diff_pp": 0.0
+  },
+  {
+   "job_key": "E4x/x1_native_rearr/R01-FGD-cosSim/cpu072/57",
+   "arm": "R01-FGD-cosSim",
+   "workload": "cpu072",
+   "seed": 57,
+   "hosts": [
+    "local-host-a",
+    "ssh-host-d"
+   ],
+   "identical_curve": false,
+   "m1_first": 94.9703,
+   "m1_second": 95.0606,
+   "diff_pp": 0.0903
+  },
+  {
+   "job_key": "E4x/x1_native_rearr/R01-FGD-cosSim/gpushare20/56",
+   "arm": "R01-FGD-cosSim",
+   "workload": "gpushare20",
+   "seed": 56,
+   "hosts": [
+    "local-host-a",
+    "ssh-host-d"
+   ],
+   "identical_curve": false,
+   "m1_first": 96.3006,
+   "m1_second": 96.2384,
+   "diff_pp": -0.0622
+  },
+  {
+   "job_key": "E4x/x1_native_rearr/R01-FGD-cosSim/gpuspec20/55",
+   "arm": "R01-FGD-cosSim",
+   "workload": "gpuspec20",
+   "seed": 55,
+   "hosts": [
+    "local-host-a",
+    "ssh-host-d"
+   ],
+   "identical_curve": true,
+   "m1_first": 95.1432,
+   "m1_second": 95.1432,
+   "diff_pp": 0.0
+  },
+  {
+   "job_key": "E4x/x1_native_rearr/R01-FGD-cosSim/gpuspec33/60",
+   "arm": "R01-FGD-cosSim",
+   "workload": "gpuspec33",
+   "seed": 60,
+   "hosts": [
+    "local-host-a",
+    "ssh-host-d"
+   ],
+   "identical_curve": true,
+   "m1_first": 93.1832,
+   "m1_second": 93.1832,
+   "diff_pp": 0.0
+  },
+  {
+   "job_key": "E4x/x1_native_rearr/R01-FGD-cosSim/multigpu30/59",
+   "arm": "R01-FGD-cosSim",
+   "workload": "multigpu30",
+   "seed": 59,
+   "hosts": [
+    "local-host-a",
+    "ssh-host-d"
+   ],
+   "identical_curve": true,
+   "m1_first": 96.4135,
+   "m1_second": 96.4135,
+   "diff_pp": 0.0
+  },
+  {
+   "job_key": "E4x/x1_native_rearr/R02-FGD-fragOnePod/gpuspec05/58",
+   "arm": "R02-FGD-fragOnePod",
+   "workload": "gpuspec05",
+   "seed": 58,
+   "hosts": [
+    "local-host-a",
+    "ssh-host-d"
+   ],
+   "identical_curve": false,
+   "m1_first": 95.0639,
+   "m1_second": 95.0439,
+   "diff_pp": -0.02
+  },
+  {
+   "job_key": "E4x/x1_native_rearr/R02-FGD-fragOnePod/multigpu30/58",
+   "arm": "R02-FGD-fragOnePod",
+   "workload": "multigpu30",
+   "seed": 58,
+   "hosts": [
+    "local-host-a",
+    "ssh-host-d"
+   ],
+   "identical_curve": false,
+   "m1_first": 96.4365,
+   "m1_second": 96.2919,
+   "diff_pp": -0.1446
+  },
+  {
+   "job_key": "E4x/x1_native_rearr/R04-FGD-randomVictim/gpushare80/52",
+   "arm": "R04-FGD-randomVictim",
+   "workload": "gpushare80",
+   "seed": 52,
+   "hosts": [
+    "ssh-host-d",
+    "ssh-host-b"
+   ],
+   "identical_curve": false,
+   "m1_first": 89.0135,
+   "m1_second": 89.0755,
+   "diff_pp": 0.062
+  },
+  {
+   "job_key": "E4x/x1_native_rearr/R04-FGD-randomVictim/multigpu30/54",
+   "arm": "R04-FGD-randomVictim",
+   "workload": "multigpu30",
+   "seed": 54,
+   "hosts": [
+    "ssh-host-c",
+    "ssh-host-d"
+   ],
+   "identical_curve": true,
+   "m1_first": 96.1852,
+   "m1_second": 96.1852,
+   "diff_pp": 0.0
+  },
+  {
+   "job_key": "E4x/x3_depth/S07k4-CoBAS-k4-online/gpushare20/61",
+   "arm": "S07k4-CoBAS-k4-online",
+   "workload": "gpushare20",
+   "seed": 61,
+   "hosts": [
+    "ssh-host-b",
+    "ssh-host-c"
+   ],
+   "identical_curve": false,
+   "m1_first": 96.5016,
+   "m1_second": 96.4355,
+   "diff_pp": -0.0661
+  },
+  {
+   "job_key": "E4x/x3_depth/S07k4-CoBAS-k4-online/gpuspec05/56",
+   "arm": "S07k4-CoBAS-k4-online",
+   "workload": "gpuspec05",
+   "seed": 56,
+   "hosts": [
+    "ssh-host-d",
+    "ssh-host-b"
+   ],
+   "identical_curve": true,
+   "m1_first": 95.4429,
+   "m1_second": 95.4429,
+   "diff_pp": 0.0
+  },
+  {
+   "job_key": "E4x/x3_depth/S07k64-CoBAS-k64-online/gpuspec05/56",
+   "arm": "S07k64-CoBAS-k64-online",
+   "workload": "gpuspec05",
+   "seed": 56,
+   "hosts": [
+    "ssh-host-d",
+    "ssh-host-c"
+   ],
+   "identical_curve": true,
+   "m1_first": 95.4684,
+   "m1_second": 95.4684,
+   "diff_pp": 0.0
+  },
+  {
+   "job_key": "E4x/x3_depth/S07kinf-CoBAS-kinf-online/cpu250/61",
+   "arm": "S07kinf-CoBAS-kinf-online",
+   "workload": "cpu250",
+   "seed": 61,
+   "hosts": [
+    "ssh-host-d",
+    "ssh-host-b"
+   ],
+   "identical_curve": false,
+   "m1_first": 94.6526,
+   "m1_second": 94.7313,
+   "diff_pp": 0.0787
+  },
+  {
+   "job_key": "E4x/x3_depth/S07kinf-CoBAS-kinf-online/gpushare20/58",
+   "arm": "S07kinf-CoBAS-kinf-online",
+   "workload": "gpushare20",
+   "seed": 58,
+   "hosts": [
+    "ssh-host-b",
+    "ssh-host-c"
+   ],
+   "identical_curve": false,
+   "m1_first": 96.5723,
+   "m1_second": 96.5545,
+   "diff_pp": -0.0178
+  },
+  {
+   "job_key": "E4x/x3_depth/S07kinf-CoBAS-kinf-online/gpushare80/61",
+   "arm": "S07kinf-CoBAS-kinf-online",
+   "workload": "gpushare80",
+   "seed": 61,
+   "hosts": [
+    "ssh-host-b",
+    "ssh-host-c"
+   ],
+   "identical_curve": false,
+   "m1_first": 89.2284,
+   "m1_second": 89.2384,
+   "diff_pp": 0.01
+  },
+  {
+   "job_key": "E4x/x4a_prior_oracle/S06-FGD-oracle/cpu100/60",
+   "arm": "S06-FGD-oracle",
+   "workload": "cpu100",
+   "seed": 60,
+   "hosts": [
+    "ssh-host-d",
+    "ssh-host-c"
+   ],
+   "identical_curve": false,
+   "m1_first": 95.2494,
+   "m1_second": 95.149,
+   "diff_pp": -0.1004
+  },
+  {
+   "job_key": "E4x/x4a_prior_oracle/S06-FGD-oracle/cpu250/59",
+   "arm": "S06-FGD-oracle",
+   "workload": "cpu250",
+   "seed": 59,
+   "hosts": [
+    "ssh-host-c",
+    "ssh-host-b"
+   ],
+   "identical_curve": false,
+   "m1_first": 92.8671,
+   "m1_second": 92.9961,
+   "diff_pp": 0.129
+  },
+  {
+   "job_key": "E4x/x4a_prior_oracle/S06-FGD-oracle/gpushare100/60",
+   "arm": "S06-FGD-oracle",
+   "workload": "gpushare100",
+   "seed": 60,
+   "hosts": [
+    "ssh-host-d",
+    "ssh-host-b"
+   ],
+   "identical_curve": false,
+   "m1_first": 86.8684,
+   "m1_second": 86.6255,
+   "diff_pp": -0.2429
+  },
+  {
+   "job_key": "E4x/x4a_prior_oracle/S06-FGD-oracle/multigpu50/56",
+   "arm": "S06-FGD-oracle",
+   "workload": "multigpu50",
+   "seed": 56,
+   "hosts": [
+    "ssh-host-c",
+    "ssh-host-b"
+   ],
+   "identical_curve": false,
+   "m1_first": 96.9226,
+   "m1_second": 96.9365,
+   "diff_pp": 0.0139
+  },
+  {
+   "job_key": "E4x/x4a_prior_oracle/S07o-CoBAS-k16-oracle/gpushare100/57",
+   "arm": "S07o-CoBAS-k16-oracle",
+   "workload": "gpushare100",
+   "seed": 57,
+   "hosts": [
+    "ssh-host-c",
+    "ssh-host-b"
+   ],
+   "identical_curve": false,
+   "m1_first": 87.2135,
+   "m1_second": 87.1577,
+   "diff_pp": -0.0558
+  },
+  {
+   "job_key": "E4x/x4a_prior_oracle/S07o-CoBAS-k16-oracle/multigpu30/59",
+   "arm": "S07o-CoBAS-k16-oracle",
+   "workload": "multigpu30",
+   "seed": 59,
+   "hosts": [
+    "ssh-host-b",
+    "ssh-host-c"
+   ],
+   "identical_curve": false,
+   "m1_first": 95.7635,
+   "m1_second": 95.7635,
+   "diff_pp": 0.0
+  },
+  {
+   "job_key": "E4x/x4b_ordered/R09-CoBAS-R/cpu072/52",
+   "arm": "R09-CoBAS-R",
+   "workload": "cpu072",
+   "seed": 52,
+   "hosts": [
+    "ssh-host-b",
+    "ssh-host-d"
+   ],
+   "identical_curve": false,
+   "m1_first": 93.7406,
+   "m1_second": 93.6548,
+   "diff_pp": -0.0858
+  },
+  {
+   "job_key": "E4x/x4b_ordered/R09-CoBAS-R/gpuspec10/52",
+   "arm": "R09-CoBAS-R",
+   "workload": "gpuspec10",
+   "seed": 52,
+   "hosts": [
+    "ssh-host-b",
+    "local-host-a"
+   ],
+   "identical_curve": false,
+   "m1_first": 95.6845,
+   "m1_second": 95.7626,
+   "diff_pp": 0.0781
+  },
+  {
+   "job_key": "E4x/x4b_ordered/R09-CoBAS-R/gpuspec25/56",
+   "arm": "R09-CoBAS-R",
+   "workload": "gpuspec25",
+   "seed": 56,
+   "hosts": [
+    "ssh-host-c",
+    "ssh-host-d"
+   ],
+   "identical_curve": false,
+   "m1_first": 95.5606,
+   "m1_second": 95.5455,
+   "diff_pp": -0.0151
+  },
+  {
+   "job_key": "E4x/x4b_ordered/S06p-FGD-online/cpu250/53",
+   "arm": "S06p-FGD-online",
+   "workload": "cpu250",
+   "seed": 53,
+   "hosts": [
+    "ssh-host-d",
+    "ssh-host-c"
+   ],
+   "identical_curve": false,
+   "m1_first": 63.5458,
+   "m1_second": 63.5223,
+   "diff_pp": -0.0235
+  },
+  {
+   "job_key": "E4x/x4b_ordered/S07-CoBAS-k16-online/gpushare40/55",
+   "arm": "S07-CoBAS-k16-online",
+   "workload": "gpushare40",
+   "seed": 55,
+   "hosts": [
+    "ssh-host-d",
+    "local-host-a"
+   ],
+   "identical_curve": true,
+   "m1_first": 77.9626,
+   "m1_second": 77.9626,
+   "diff_pp": 0.0
+  },
+  {
+   "job_key": "E4x/x5_crossfactor/S06p-FGD-online/xmg30c100/55",
+   "arm": "S06p-FGD-online",
+   "workload": "xmg30c100",
+   "seed": 55,
+   "hosts": [
+    "ssh-host-b",
+    "ssh-host-c"
+   ],
+   "identical_curve": false,
+   "m1_first": 96.4684,
+   "m1_second": 96.4639,
+   "diff_pp": -0.0045
+  },
+  {
+   "job_key": "E4x/x5_crossfactor/S06p-FGD-online/xmg40c100/52",
+   "arm": "S06p-FGD-online",
+   "workload": "xmg40c100",
+   "seed": 52,
+   "hosts": [
+    "ssh-host-d",
+    "local-host-a"
+   ],
+   "identical_curve": false,
+   "m1_first": 96.9274,
+   "m1_second": 96.9274,
+   "diff_pp": 0.0
+  },
+  {
+   "job_key": "E4x/x5_crossfactor/S07-CoBAS-k16-online/xmg20c300/57",
+   "arm": "S07-CoBAS-k16-online",
+   "workload": "xmg20c300",
+   "seed": 57,
+   "hosts": [
+    "ssh-host-c",
+    "ssh-host-b"
+   ],
+   "identical_curve": false,
+   "m1_first": 91.8713,
+   "m1_second": 92.0729,
+   "diff_pp": 0.2016
+  },
+  {
+   "job_key": "E4x/x5_crossfactor/S07-CoBAS-k16-online/xmg30c100/56",
+   "arm": "S07-CoBAS-k16-online",
+   "workload": "xmg30c100",
+   "seed": 56,
+   "hosts": [
+    "ssh-host-b",
+    "ssh-host-d"
+   ],
+   "identical_curve": false,
+   "m1_first": 95.9919,
+   "m1_second": 95.9858,
+   "diff_pp": -0.0061
+  },
+  {
+   "job_key": "E4x/x5_crossfactor/S07-CoBAS-k16-online/xmg40c100/52",
+   "arm": "S07-CoBAS-k16-online",
+   "workload": "xmg40c100",
+   "seed": 52,
+   "hosts": [
+    "ssh-host-d",
+    "ssh-host-b"
+   ],
+   "identical_curve": true,
+   "m1_first": 96.1616,
+   "m1_second": 96.1616,
+   "diff_pp": 0.0
+  },
+  {
+   "job_key": "E4x/x5_crossfactor/S07-CoBAS-k16-online/xmg40c300/59",
+   "arm": "S07-CoBAS-k16-online",
+   "workload": "xmg40c300",
+   "seed": 59,
+   "hosts": [
+    "ssh-host-d",
+    "ssh-host-b"
+   ],
+   "identical_curve": false,
+   "m1_first": 96.1397,
+   "m1_second": 96.0461,
+   "diff_pp": -0.0936
+  },
+  {
+   "job_key": "E4x/x5_crossfactor/S07-CoBAS-k16-online/xmg50c100/54",
+   "arm": "S07-CoBAS-k16-online",
+   "workload": "xmg50c100",
+   "seed": 54,
+   "hosts": [
+    "local-host-a",
+    "ssh-host-c"
+   ],
+   "identical_curve": false,
+   "m1_first": 96.5616,
+   "m1_second": 96.5616,
+   "diff_pp": 0.0
+  },
+  {
+   "job_key": "E4x/x5_crossfactor/S07-CoBAS-k16-online/xmg50c300/55",
+   "arm": "S07-CoBAS-k16-online",
+   "workload": "xmg50c300",
+   "seed": 55,
+   "hosts": [
+    "ssh-host-c",
+    "ssh-host-b"
+   ],
+   "identical_curve": true,
+   "m1_first": 96.8326,
+   "m1_second": 96.8326,
+   "diff_pp": 0.0
+  },
+  {
+   "job_key": "E4x/x5_crossfactor/S08-CoBAS-noJoint-online/xmg40c250/60",
+   "arm": "S08-CoBAS-noJoint-online",
+   "workload": "xmg40c250",
+   "seed": 60,
+   "hosts": [
+    "ssh-host-b",
+    "ssh-host-d"
+   ],
+   "identical_curve": true,
+   "m1_first": 96.5513,
+   "m1_second": 96.5513,
+   "diff_pp": 0.0
+  },
+  {
+   "job_key": "E4x/x6_seeds/R09-CoBAS-R/multigpu50/66",
+   "arm": "R09-CoBAS-R",
+   "workload": "multigpu50",
+   "seed": 66,
+   "hosts": [
+    "ssh-host-d",
+    "ssh-host-c"
+   ],
+   "identical_curve": true,
+   "m1_first": 96.6929,
+   "m1_second": 96.6929,
+   "diff_pp": 0.0
+  },
+  {
+   "job_key": "E4x/x6_seeds/S06p-FGD-online/gpuspec10/64",
+   "arm": "S06p-FGD-online",
+   "workload": "gpuspec10",
+   "seed": 64,
+   "hosts": [
+    "ssh-host-b",
+    "ssh-host-c"
+   ],
+   "identical_curve": false,
+   "m1_first": 95.0432,
+   "m1_second": 95.0868,
+   "diff_pp": 0.0436
+  },
+  {
+   "job_key": "E4x/x6_seeds/S06p-FGD-online/gpuspec20/64",
+   "arm": "S06p-FGD-online",
+   "workload": "gpuspec20",
+   "seed": 64,
+   "hosts": [
+    "ssh-host-b",
+    "ssh-host-c"
+   ],
+   "identical_curve": true,
+   "m1_first": 94.8948,
+   "m1_second": 94.8948,
+   "diff_pp": 0.0
+  },
+  {
+   "job_key": "E4x/x6_seeds/S07-CoBAS-k16-online/gpushare100/62",
+   "arm": "S07-CoBAS-k16-online",
+   "workload": "gpushare100",
+   "seed": 62,
+   "hosts": [
+    "ssh-host-b",
+    "ssh-host-c"
+   ],
+   "identical_curve": true,
+   "m1_first": 86.9716,
+   "m1_second": 86.9716,
+   "diff_pp": 0.0
+  },
+  {
+   "job_key": "E4x/x6_seeds/S07-CoBAS-k16-online/gpuspec05/66",
+   "arm": "S07-CoBAS-k16-online",
+   "workload": "gpuspec05",
+   "seed": 66,
+   "hosts": [
+    "ssh-host-c",
+    "ssh-host-b"
+   ],
+   "identical_curve": false,
+   "m1_first": 95.4777,
+   "m1_second": 95.489,
+   "diff_pp": 0.0113
+  },
+  {
+   "job_key": "E4x/x9_memcap/S07m-CoBAS-k16-memInCap/cpu037/59",
+   "arm": "S07m-CoBAS-k16-memInCap",
+   "workload": "cpu037",
+   "seed": 59,
+   "hosts": [
+    "ssh-host-d",
+    "ssh-host-c"
+   ],
+   "identical_curve": false,
+   "m1_first": 95.331,
+   "m1_second": 95.3545,
+   "diff_pp": 0.0235
+  },
+  {
+   "job_key": "E4x/x9_memcap/S07m-CoBAS-k16-memInCap/cpu250/53",
+   "arm": "S07m-CoBAS-k16-memInCap",
+   "workload": "cpu250",
+   "seed": 53,
+   "hosts": [
+    "ssh-host-b",
+    "ssh-host-c"
+   ],
+   "identical_curve": false,
+   "m1_first": 94.2003,
+   "m1_second": 94.2006,
+   "diff_pp": 0.0003
+  },
+  {
+   "job_key": "E4x/x9_memcap/S07m-CoBAS-k16-memInCap/cpu300/60",
+   "arm": "S07m-CoBAS-k16-memInCap",
+   "workload": "cpu300",
+   "seed": 60,
+   "hosts": [
+    "ssh-host-b",
+    "ssh-host-c"
+   ],
+   "identical_curve": false,
+   "m1_first": 87.8642,
+   "m1_second": 87.8642,
+   "diff_pp": 0.0
+  },
+  {
+   "job_key": "E4x/x9_memcap/S07m-CoBAS-k16-memInCap/gpushare100/58",
+   "arm": "S07m-CoBAS-k16-memInCap",
+   "workload": "gpushare100",
+   "seed": 58,
+   "hosts": [
+    "local-host-a",
+    "ssh-host-d"
+   ],
+   "identical_curve": true,
+   "m1_first": 87.0381,
+   "m1_second": 87.0381,
+   "diff_pp": 0.0
+  }
+ ]
+}

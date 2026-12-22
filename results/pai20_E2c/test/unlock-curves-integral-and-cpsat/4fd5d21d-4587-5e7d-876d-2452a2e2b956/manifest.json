@@ -1,0 +1,18 @@
+{
+  "arm": "unlock-curves-integral-and-cpsat",
+  "dataset": "pai20",
+  "end_utc": "2026-11-27T10:24:34Z",
+  "exit_code": 0,
+  "experiment": "E2c",
+  "metrics": [
+    {
+      "name": "dy_a3_integral_endpoint_8G96C",
+      "provenance": "hypothetical-action(destination-capacity=observed)",
+      "unit": "GPUs",
+      "value": 231.0857142857143
+    }
+  ],
+  "run_id": "4fd5d21d-4587-5e7d-876d-2452a2e2b956",
+  "schema_version": 1,
+  "split": "test"
+}

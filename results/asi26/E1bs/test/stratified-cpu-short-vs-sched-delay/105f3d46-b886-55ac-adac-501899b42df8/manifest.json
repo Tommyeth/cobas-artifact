@@ -1,0 +1,30 @@
+{
+  "arm": "stratified-cpu-short-vs-sched-delay",
+  "dataset": "asi26",
+  "end_utc": "2026-11-27T10:52:19Z",
+  "exit_code": 0,
+  "experiment": "E1bs",
+  "metrics": [
+    {
+      "name": "rho_unadjusted",
+      "provenance": "observed",
+      "unit": "1",
+      "value": -0.06888870645522455
+    },
+    {
+      "name": "rho_stratified",
+      "provenance": "observed",
+      "unit": "1",
+      "value": 0.06195636772687201
+    },
+    {
+      "name": "placebo_p95_abs_rho",
+      "provenance": "observed",
+      "unit": "1",
+      "value": 0.014002557707537765
+    }
+  ],
+  "run_id": "105f3d46-b886-55ac-adac-501899b42df8",
+  "schema_version": 1,
+  "split": "test"
+}

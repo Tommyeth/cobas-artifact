@@ -1,0 +1,258 @@
+{
+  "experiment": "E4b",
+  "prereg": "PREREG_E4B.md",
+  "complete": true,
+  "completeness": {
+    "n_expected": 180,
+    "n_done": 180,
+    "missing": [],
+    "unexpected": [],
+    "prior_leak_violations": 0,
+    "fatal_invariant_violations": 0
+  },
+  "runs_per_arm": {
+    "R09-CoBAS-R": 60,
+    "S06p-FGD-online": 60,
+    "S07-CoBAS-k16-online": 60
+  },
+  "wall_s_median_by_arm": {
+    "R09-CoBAS-R": 1753.9,
+    "S06p-FGD-online": 386.3,
+    "S07-CoBAS-k16-online": 534.0
+  },
+  "contrasts": {
+    "E4B-P": {
+      "description": "primary: direct CoBAS-k16 vs FGD-online",
+      "arm_treat": "S07-CoBAS-k16-online",
+      "arm_ctrl": "S06p-FGD-online",
+      "per_workload_new": {
+        "cpu037": 0.0927,
+        "cpu072": 0.2146,
+        "cpu235": 0.949,
+        "cpu300": 1.811,
+        "gpushare20": 0.3605,
+        "gpuspec05": 0.2166
+      },
+      "new6": {
+        "n": 6,
+        "n_pos": 6,
+        "n_neg": 0,
+        "n_zero": 0,
+        "mean": 0.60738,
+        "sd": 0.66305,
+        "boot95_mean_lo": 0.19859,
+        "boot95_mean_hi": 1.13585,
+        "hl_median": 0.52084,
+        "ci95_lo": 0.09268,
+        "ci95_hi": 1.81096,
+        "ci90_lo": 0.15464,
+        "ci90_hi": 1.08571,
+        "p_exact_twosided": 0.03125,
+        "p_ttest_twosided": 0.07485487
+      },
+      "frozen12": {
+        "n": 12,
+        "n_pos": 9,
+        "n_neg": 3,
+        "n_zero": 0,
+        "mean": 0.18726,
+        "sd": 0.48622,
+        "boot95_mean_lo": -0.0691,
+        "boot95_mean_hi": 0.45885,
+        "hl_median": 0.18397,
+        "ci95_lo": -0.12834,
+        "ci95_hi": 0.45184,
+        "ci90_lo": -0.09023,
+        "ci90_hi": 0.40966,
+        "p_exact_twosided": 0.23339844,
+        "p_ttest_twosided": 0.20913005
+      },
+      "pooled18": {
+        "n": 18,
+        "n_pos": 15,
+        "n_neg": 3,
+        "n_zero": 0,
+        "mean": 0.3273,
+        "sd": 0.56904,
+        "boot95_mean_lo": 0.08879,
+        "boot95_mean_hi": 0.59315,
+        "hl_median": 0.27132,
+        "ci95_lo": 0.07266,
+        "ci95_hi": 0.58204,
+        "ci90_lo": 0.12388,
+        "ci90_hi": 0.50083,
+        "p_exact_twosided": 0.02684784,
+        "p_ttest_twosided": 0.02592204
+      },
+      "by_family_new": {
+        "cpu": 0.7668,
+        "gpushare": 0.3605,
+        "gpuspec": 0.2166
+      },
+      "predicted_positive_hits": 4,
+      "predicted_positive_n": 4,
+      "no_prediction_values": {
+        "cpu037": 0.0927,
+        "cpu072": 0.2146
+      },
+      "pooled18_p_holm": 0.02684784,
+      "R1_direction_replicated": true,
+      "R2_pooled_significant": true,
+      "verdict": "supported on 18 held-out workloads"
+    },
+    "E4B-K1": {
+      "description": "key secondary: CoBAS-R vs FGD-online",
+      "arm_treat": "R09-CoBAS-R",
+      "arm_ctrl": "S06p-FGD-online",
+      "per_workload_new": {
+        "cpu037": 0.1552,
+        "cpu072": 0.3098,
+        "cpu235": 1.1718,
+        "cpu300": 2.0926,
+        "gpushare20": 0.3935,
+        "gpuspec05": 0.3389
+      },
+      "new6": {
+        "n": 6,
+        "n_pos": 6,
+        "n_neg": 0,
+        "n_zero": 0,
+        "mean": 0.74366,
+        "sd": 0.75153,
+        "boot95_mean_lo": 0.28193,
+        "boot95_mean_hi": 1.3449,
+        "hl_median": 0.66353,
+        "ci95_lo": 0.15522,
+        "ci95_hi": 2.09263,
+        "ci90_lo": 0.24704,
+        "ci90_hi": 1.24309,
+        "p_exact_twosided": 0.03125,
+        "p_ttest_twosided": 0.05983339
+      },
+      "frozen12": {
+        "n": 12,
+        "n_pos": 9,
+        "n_neg": 3,
+        "n_zero": 0,
+        "mean": 0.3889,
+        "sd": 0.61778,
+        "boot95_mean_lo": 0.0564,
+        "boot95_mean_hi": 0.72222,
+        "hl_median": 0.3352,
+        "ci95_lo": -0.07245,
+        "ci95_hi": 0.83493,
+        "ci90_lo": 0.09689,
+        "ci90_hi": 0.66319,
+        "p_exact_twosided": 0.10986328,
+        "p_ttest_twosided": 0.05179995
+      },
+      "pooled18": {
+        "n": 18,
+        "n_pos": 15,
+        "n_neg": 3,
+        "n_zero": 0,
+        "mean": 0.50716,
+        "sd": 0.66534,
+        "boot95_mean_lo": 0.21899,
+        "boot95_mean_hi": 0.81468,
+        "hl_median": 0.47028,
+        "ci95_lo": 0.21156,
+        "ci95_hi": 0.82652,
+        "ci90_lo": 0.24704,
+        "ci90_hi": 0.74083,
+        "p_exact_twosided": 0.01203156,
+        "p_ttest_twosided": 0.00487767
+      },
+      "by_family_new": {
+        "cpu": 0.9324,
+        "gpushare": 0.3935,
+        "gpuspec": 0.3389
+      },
+      "predicted_positive_hits": 4,
+      "predicted_positive_n": 4,
+      "no_prediction_values": {
+        "cpu037": 0.1552,
+        "cpu072": 0.3098
+      },
+      "pooled18_p_holm": 0.02406312,
+      "R1_direction_replicated": true,
+      "R2_pooled_significant": true,
+      "verdict": "supported on 18 held-out workloads"
+    },
+    "E4B-K3": {
+      "description": "secondary: CoBAS-R vs CoBAS-k16",
+      "arm_treat": "R09-CoBAS-R",
+      "arm_ctrl": "S07-CoBAS-k16-online",
+      "per_workload_new": {
+        "cpu037": 0.0625,
+        "cpu072": 0.0953,
+        "cpu235": 0.2228,
+        "cpu300": 0.2817,
+        "gpushare20": 0.0331,
+        "gpuspec05": 0.1223
+      },
+      "new6": {
+        "n": 6,
+        "n_pos": 6,
+        "n_neg": 0,
+        "n_zero": 0,
+        "mean": 0.13627,
+        "sd": 0.09654,
+        "boot95_mean_lo": 0.06908,
+        "boot95_mean_hi": 0.20973,
+        "hl_median": 0.12795,
+        "ci95_lo": 0.03308,
+        "ci95_hi": 0.28167,
+        "ci90_lo": 0.06254,
+        "ci90_hi": 0.22283,
+        "p_exact_twosided": 0.03125,
+        "p_ttest_twosided": 0.01808421
+      },
+      "frozen12": {
+        "n": 12,
+        "n_pos": 12,
+        "n_neg": 0,
+        "n_zero": 0,
+        "mean": 0.20165,
+        "sd": 0.27655,
+        "boot95_mean_lo": 0.07785,
+        "boot95_mean_hi": 0.36804,
+        "hl_median": 0.14848,
+        "ci95_lo": 0.04168,
+        "ci95_hi": 0.32115,
+        "ci90_lo": 0.04728,
+        "ci90_hi": 0.25528,
+        "p_exact_twosided": 0.00048828,
+        "p_ttest_twosided": 0.02817859
+      },
+      "pooled18": {
+        "n": 18,
+        "n_pos": 18,
+        "n_neg": 0,
+        "n_zero": 0,
+        "mean": 0.17986,
+        "sd": 0.23072,
+        "boot95_mean_lo": 0.09254,
+        "boot95_mean_hi": 0.30176,
+        "hl_median": 0.14462,
+        "ci95_lo": 0.06302,
+        "ci95_hi": 0.23204,
+        "ci90_lo": 0.06766,
+        "ci90_hi": 0.21276,
+        "p_exact_twosided": 7.63e-06,
+        "p_ttest_twosided": 0.00416384
+      },
+      "by_family_new": {
+        "cpu": 0.1656,
+        "gpushare": 0.0331,
+        "gpuspec": 0.1223
+      },
+      "predicted_positive_hits": 4,
+      "predicted_positive_n": 4,
+      "no_prediction_values": {
+        "cpu037": 0.0625,
+        "cpu072": 0.0953
+      }
+    }
+  }
+}

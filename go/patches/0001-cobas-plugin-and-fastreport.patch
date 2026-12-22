@@ -1,0 +1,410 @@
+diff --git a/cmd/apply/apply.go b/cmd/apply/apply.go
+index d2a98cd..3085f7b 100755
+--- a/cmd/apply/apply.go
++++ b/cmd/apply/apply.go
+@@ -29,6 +29,9 @@ func init() {
+ 	ApplyCmd.Flags().BoolVar(&options.UseGreed, "use-greed", false, "use greedy algorithm when queue pods")
+ 	ApplyCmd.Flags().BoolVarP(&options.Interactive, "interactive", "i", false, "interactive mode")
+ 	ApplyCmd.Flags().StringSliceVarP(&options.ExtendedResources, "extended-resources", "e", nil, "show extended resources when reporting, e.g. open-local, gpu")
++	ApplyCmd.Flags().StringVar(&options.CobasExtConfigFile, "cobas-ext-config", "", "path to CoBAS extension config JSON/YAML")
++	ApplyCmd.Flags().BoolVar(&options.FastReport, "fastreport", false, "enable O(1) incremental cluster frag report")
++	ApplyCmd.Flags().BoolVar(&options.RecordDecisionTiming, "record-decision-timing", false, "record monotonic per-decision timing")
+ 
+ 	if err := ApplyCmd.MarkFlagRequired("simon-config"); err != nil {
+ 		log.Fatal("failed to init ApplyCmd on simon-config flag")
+diff --git a/pkg/apply/apply.go b/pkg/apply/apply.go
+index 05affa4..01e7148 100644
+--- a/pkg/apply/apply.go
++++ b/pkg/apply/apply.go
+@@ -32,16 +32,22 @@ type Options struct {
+ 	UseGreed                   bool
+ 	Interactive                bool
+ 	ExtendedResources          []string
++	CobasExtConfigFile         string
++	FastReport                 bool
++	RecordDecisionTiming       bool
+ }
+ 
+ type Applier struct {
+-	cluster           v1alpha1.Cluster
+-	appList           []v1alpha1.AppInfo
+-	schedulerConfig   string
+-	useGreed          bool
+-	interactive       bool
+-	extendedResources []string
+-	customConfig      v1alpha1.CustomConfig
++	cluster              v1alpha1.Cluster
++	appList              []v1alpha1.AppInfo
++	schedulerConfig      string
++	useGreed             bool
++	interactive          bool
++	extendedResources    []string
++	customConfig         v1alpha1.CustomConfig
++	cobasExtConfigFile   string
++	fastReport           bool
++	recordDecisionTiming bool
+ }
+ 
+ type Interface interface {
+@@ -71,7 +77,10 @@ func NewApplier(opts Options) Interface {
+ 		schedulerConfig:   opts.DefaultSchedulerConfigFile,
+ 		useGreed:          opts.UseGreed,
+ 		interactive:       opts.Interactive,
+-		extendedResources: opts.ExtendedResources,
++		extendedResources:    opts.ExtendedResources,
++		cobasExtConfigFile:   opts.CobasExtConfigFile,
++		fastReport:           opts.FastReport,
++		recordDecisionTiming: opts.RecordDecisionTiming,
+ 	}
+ 
+ 	if err := validate(applier); err != nil {
+@@ -160,7 +169,7 @@ func (applier *Applier) Run() (err error) {
+ 	// Run the simulator
+ 	success := false
+ 	var result *simontype.SimulateResult
+-	result, err = simulator.Simulate(clusterResource, selectedResourceList, simulator.WithSchedulerConfig(applier.schedulerConfig), simulator.WithKubeConfig(applier.cluster.KubeConfig), simulator.WithCustomConfig(applier.customConfig))
++	result, err = simulator.Simulate(clusterResource, selectedResourceList, simulator.WithSchedulerConfig(applier.schedulerConfig), simulator.WithKubeConfig(applier.cluster.KubeConfig), simulator.WithCustomConfig(applier.customConfig), simulator.WithCobasExtConfig(applier.cobasExtConfigFile, applier.fastReport, applier.recordDecisionTiming))
+ 	if err != nil {
+ 		return err
+ 	}
+diff --git a/pkg/simulator/analysis.go b/pkg/simulator/analysis.go
+index f218490..712af12 100644
+--- a/pkg/simulator/analysis.go
++++ b/pkg/simulator/analysis.go
+@@ -158,7 +158,11 @@ func (sim *Simulator) ClusterAnalysis(tag string) (utils.FragAmount, []utils.Res
+ }
+ 
+ func (sim *Simulator) NodeGpuFragAmount(nodeRes simontype.NodeResource) utils.FragAmount {
+-	if len(sim.typicalPods) <= 0 {
++	typ := sim.typicalPods
++	if len(sim.evalTypicalPods) > 0 {
++		typ = sim.evalTypicalPods
++	}
++	if len(typ) <= 0 {
+ 		log.Errorf("Typical pods are not set.\n")
+ 		return utils.FragAmount{}
+ 	}
+@@ -171,7 +175,7 @@ func (sim *Simulator) NodeGpuFragAmount(nodeRes simontype.NodeResource) utils.Fr
+ 			return frag
+ 		}
+ 	} else {
+-		frag := utils.NodeGpuShareFragAmount(nodeRes, sim.typicalPods)
++		frag := utils.NodeGpuShareFragAmount(nodeRes, typ)
+ 		sim.fragMemo.Store(nodeResKey, frag.Data)
+ 		log.Debugf("[DEBUG][sim.NodeGpuFragAmount] calc node(%s) frag (%.2f): %s\n", nodeRes.NodeName, frag.FragAmountSumExceptQ3(), frag.Repr())
+ 		return frag
+diff --git a/pkg/simulator/simulator.go b/pkg/simulator/simulator.go
+index a085f44..2a880e2 100755
+--- a/pkg/simulator/simulator.go
++++ b/pkg/simulator/simulator.go
+@@ -52,7 +52,12 @@ type Simulator struct {
+ 	//
+ 	workloadPods    []*corev1.Pod
+ 	typicalPods     simontype.TargetPodList
++	evalTypicalPods simontype.TargetPodList
+ 	skylinePods     simontype.SkylinePodList
++	cobasExtCfg     *simonplugin.CobasSimExtensionConfig
++	priorMgr        *simonplugin.PriorManager
++	rearrangeEng    *RearrangeEngine
++	fastTracker     *FastReportTracker
+ 	nodeResourceMap map[string]simontype.NodeResource
+ 	customConfig    v1alpha1.CustomConfig
+ 	fragMemo        sync.Map
+@@ -70,9 +75,12 @@ type status struct {
+ }
+ 
+ type simulatorOptions struct {
+-	kubeconfig      string
+-	schedulerConfig string
+-	customConfig    v1alpha1.CustomConfig
++	kubeconfig           string
++	schedulerConfig      string
++	customConfig         v1alpha1.CustomConfig
++	cobasExtConfigFile   string
++	fastReport           bool
++	recordDecisionTiming bool
+ }
+ 
+ // Option configures a Simulator
+@@ -128,6 +136,22 @@ func New(opts ...Option) (Interface, error) {
+ 		cancelFunc:      cancel,
+ 		customConfig:    options.customConfig,
+ 	}
++	if options.cobasExtConfigFile != "" || options.fastReport || options.recordDecisionTiming {
++		extCfg, lerr := simonplugin.LoadCobasSimExtensionConfig(options.cobasExtConfigFile)
++		if lerr != nil {
++			return nil, lerr
++		}
++		if options.fastReport {
++			extCfg.Instrumentation.FastReport = true
++		}
++		if options.recordDecisionTiming {
++			extCfg.Instrumentation.RecordDecisionTiming = true
++		}
++		sim.cobasExtCfg = extCfg
++		if extCfg.Instrumentation.FastReport {
++			sim.fastTracker = NewFastReportTracker()
++		}
++	}
+ 
+ 	// create a scheduler
+ 	bindRegistry := frameworkruntime.Registry{
+@@ -155,6 +179,15 @@ func New(opts ...Option) (Interface, error) {
+ 		simontype.FGDScorePluginName: func(configuration runtime.Object, handle framework.Handle) (framework.Plugin, error) {
+ 			return simonplugin.NewFGDScorePlugin(configuration, handle, &sim.typicalPods)
+ 		},
++		simontype.CobasScorePluginName: func(configuration runtime.Object, handle framework.Handle) (framework.Plugin, error) {
++			return simonplugin.NewCoBASScorePlugin(configuration, handle, &sim.typicalPods)
++		},
++		simontype.SynergyPropScorePluginName: func(configuration runtime.Object, handle framework.Handle) (framework.Plugin, error) {
++			return simonplugin.NewSynergyPropScorePlugin(configuration, handle, &sim.typicalPods)
++		},
++		simontype.TetrisMemScorePluginName: func(configuration runtime.Object, handle framework.Handle) (framework.Plugin, error) {
++			return simonplugin.NewTetrisMemScorePlugin(configuration, handle, &sim.typicalPods)
++		},
+ 	}
+ 	sim.scheduler, err = scheduler.New(
+ 		sim.client,
+@@ -312,6 +345,31 @@ func (sim *Simulator) assumePod(pod *corev1.Pod) *simontype.UnscheduledPod {
+ func (sim *Simulator) SchedulePods(pods []*corev1.Pod) []simontype.UnscheduledPod {
+ 	var failedPods []simontype.UnscheduledPod
+ 	sim.arrPodGpuMilli = 0
++	if len(sim.evalTypicalPods) == 0 && len(sim.typicalPods) > 0 {
++		sim.evalTypicalPods = make(simontype.TargetPodList, len(sim.typicalPods))
++		copy(sim.evalTypicalPods, sim.typicalPods)
++	}
++	var podSeqHash string
++	if sim.cobasExtCfg != nil && sim.priorMgr == nil {
++		podSeqHash = ComputePodSeqHash(pods)
++		oracleProbes := simonplugin.TargetPodListToProbes(sim.evalTypicalPods)
++		pm, err := simonplugin.NewPriorManager(sim.cobasExtCfg.Prior, sim.customConfig.TypicalPodsConfig, sim.nodeTotalMilliGpu, pods, oracleProbes)
++		if err != nil {
++			log.Fatalf("NewPriorManager failed: %v", err)
++		}
++		sim.priorMgr = pm
++		simonplugin.SetActiveCobasRuntime(sim.cobasExtCfg, sim.priorMgr)
++		if sim.cobasExtCfg.OnlineRearrange.Enabled {
++			re, rerr := NewRearrangeEngine(*sim.cobasExtCfg, len(pods), sim.priorMgr)
++			if rerr != nil {
++				log.Fatalf("NewRearrangeEngine failed: %v", rerr)
++			}
++			sim.rearrangeEng = re
++		}
++	}
++	if sim.fastTracker != nil {
++		sim.fastTracker.InitFromCluster(sim)
++	}
+ 	for i, pod := range pods {
+ 		if IsPodMarkedUnscheduledAnno(pod) {
+ 			log.Infof("[%d] pod(%s) has unscheduled annotation\n", i, utils.GeneratePodKey(pod))
+@@ -324,21 +382,79 @@ func (sim *Simulator) SchedulePods(pods []*corev1.Pod) []simontype.UnscheduledPo
+ 
+ 		deletionTime := gpushareutils.GetDeletionTimeFromPodAnnotation(pod)
+ 		if deletionTime == nil {
++			if sim.priorMgr != nil {
++				sim.priorMgr.MaybeRefreshBeforeDecision(i, sim.arrPodGpuMilli)
++				simonplugin.SetActiveDecisionArrivalIdx(i)
++				if sim.cobasExtCfg != nil && sim.cobasExtCfg.Prior.Mode == "P-online" {
++					probesNow := sim.priorMgr.GetProbesForDecision(i)
++					tplNow := make(simontype.TargetPodList, 0, len(probesNow))
++					for _, pa := range probesNow {
++						tplNow = append(tplNow, simontype.TargetPod{
++							TargetPodResource: simontype.PodResource{
++								MilliCpu:  pa.Spec.MilliCpu,
++								MilliGpu:  pa.Spec.MilliGpu,
++								GpuNumber: int(pa.Spec.NumGpu),
++								GpuType:   pa.Spec.GpuSpec,
++							},
++							Percentage: pa.Weight,
++						})
++					}
++					sim.typicalPods = tplNow
++				}
++			}
+ 			podRes := utils.GetPodResource(pod)
+ 			sim.arrPodGpuMilli += podRes.TotalMilliGpu()
+ 			log.Infof("[%d] attempt to create pod(%s)\n", i, utils.GeneratePodKey(pod))
+ 			if unscheduledPod := sim.assumePod(pod); unscheduledPod != nil {
+-				log.Infof("[%d] failed to schedule pod(%s): %s\n", i, utils.GeneratePodKey(pod), utils.GetPodResource(pod).Repr())
+-				failedPods = append(failedPods, *unscheduledPod)
++				placedByRearrange := false
++				if sim.rearrangeEng != nil {
++					var xPct float64
++					if sim.nodeTotalMilliGpu > 0 {
++						xPct = 100.0 * float64(sim.arrPodGpuMilli) / float64(sim.nodeTotalMilliGpu)
++					}
++					placedByRearrange = sim.rearrangeEng.OnPodScheduleFailure(sim, i, pod, xPct, sim.fastTracker)
++				}
++				if !placedByRearrange {
++					log.Infof("[%d] failed to schedule pod(%s): %s\n", i, utils.GeneratePodKey(pod), utils.GetPodResource(pod).Repr())
++					failedPods = append(failedPods, *unscheduledPod)
++				}
++			} else if sim.fastTracker != nil {
++				sim.fastTracker.OnPodScheduled(sim, pod)
+ 			}
+ 		} else {
+ 			log.Infof("[%d] attempt to delete pod(%s)\n", i, utils.GeneratePodKey(pod))
++			var oldNodeName string
++			if sim.fastTracker != nil {
++				if liveP, _ := sim.client.CoreV1().Pods(pod.Namespace).Get(sim.ctx, pod.Name, metav1.GetOptions{}); liveP != nil {
++					oldNodeName = liveP.Spec.NodeName
++				}
++			}
+ 			if err := sim.deletePod(pod); err != nil {
+ 				log.Errorf("failed to delete pod(%s)\n", utils.GeneratePodKey(pod))
++			} else if sim.fastTracker != nil && oldNodeName != "" {
++				sim.fastTracker.OnPodDeleted(sim, pod.Namespace, pod.Name, oldNodeName)
+ 			}
+ 		}
+-		sim.ClusterGpuFragReport()
+-		// sim.ReportFragBasedOnSkyline()
++		if sim.fastTracker != nil {
++			sim.fastTracker.EmitReport(sim)
++		} else {
++			sim.ClusterGpuFragReport()
++		}
++	}
++	if sim.cobasExtCfg != nil {
++		if len(sim.evalTypicalPods) > 0 {
++			sim.typicalPods = sim.evalTypicalPods
++		}
++		_ = WriteInvariantSummaryJSON(sim.cobasExtCfg.Instrumentation.InvariantJSONPath, sim, sim.cobasExtCfg, sim.priorMgr, sim.rearrangeEng, sim.fastTracker, podSeqHash, len(pods), len(failedPods))
++		if sim.priorMgr != nil {
++			_ = sim.priorMgr.Close()
++			sim.priorMgr = nil
++		}
++		if sim.rearrangeEng != nil {
++			_ = sim.rearrangeEng.Close()
++			sim.rearrangeEng = nil
++		}
++		simonplugin.SetActiveCobasRuntime(nil, nil)
+ 	}
+ 	return failedPods
+ }
+@@ -618,6 +734,14 @@ func WithCustomConfig(customConfig v1alpha1.CustomConfig) Option {
+ 	}
+ }
+ 
++func WithCobasExtConfig(cfgFile string, fastReport bool, recordTiming bool) Option {
++	return func(o *simulatorOptions) {
++		o.cobasExtConfigFile = cfgFile
++		o.fastReport = fastReport
++		o.recordDecisionTiming = recordTiming
++	}
++}
++
+ // CreateClusterResourceFromClient returns a ResourceTypes struct by kube-client that connects a real cluster
+ func CreateClusterResourceFromClient(client externalclientset.Interface) (ResourceTypes, error) {
+ 	var resource ResourceTypes
+diff --git a/pkg/type/const.go b/pkg/type/const.go
+index 61f5256..a0bb549 100644
+--- a/pkg/type/const.go
++++ b/pkg/type/const.go
+@@ -10,6 +10,9 @@ const (
+ 	GpuPackingScorePluginName    = "GpuPackingScore"
+ 	BestFitScorePluginName       = "BestFitScore"
+ 	FGDScorePluginName           = "FGDScore"
++	CobasScorePluginName         = "CoBASScore"
++	SynergyPropScorePluginName   = "SynergyPropScore"
++	TetrisMemScorePluginName     = "TetrisMemScore"
+ 
+ 	NewNodeNamePrefix    = "simon"
+ 	DefaultSchedulerName = "simon-scheduler"
+diff --git a/pkg/type/resource.go b/pkg/type/resource.go
+index 98952c8..ebd4066 100644
+--- a/pkg/type/resource.go
++++ b/pkg/type/resource.go
+@@ -361,7 +361,19 @@ func AllocateExclusiveGpuId(nodeRes NodeResource, podRes PodResource) (gpuId str
+ 		}
+ 	}
+ 	if podGpuReq > 0 {
+-		panic("there is no enough exclusive gpu to serve pod, should not happen")
++		for id, milliGpuLeft := range nodeRes.MilliGpuLeftList {
++			if podGpuReq <= 0 {
++				break
++			}
++			if milliGpuLeft < gpushareutils.MILLI && milliGpuLeft >= podRes.MilliGpu && podRes.MilliGpu > 0 {
++				if gpuId == "" {
++					gpuId = strconv.Itoa(id)
++				} else {
++					gpuId += fmt.Sprintf("%s%d", gpushareutils.DevIdSep, id)
++				}
++				podGpuReq -= podRes.MilliGpu
++			}
++		}
+ 	}
+ 
+ 	return gpuId
+diff --git a/scripts/generate_config_and_run.py b/scripts/generate_config_and_run.py
+index d8f6f2c..1082687 100644
+--- a/scripts/generate_config_and_run.py
++++ b/scripts/generate_config_and_run.py
+@@ -26,16 +26,25 @@ SCORE_POLICY_ABBR = {
+     "GpuPackingScore":    "GpuPacking",
+     "BestFitScore":       "BestFit",
+     "FGDScore":           "FGD",
++    "CoBASScore":         "CoBAS",
++    "SynergyPropScore":   "SynergyProp",
++    "TetrisMemScore":     "TetrisMem",
+ }
+ 
+ SCORE_PLUGINS_WITH_DIM_NORM_GPU_METHOD = [
+     "DotProductScore", # dot product
+     "FGDScore",        # FGD
++    "CoBASScore",
++    "SynergyPropScore",
++    "TetrisMemScore",
+ ]
+ SCORE_PLUGINS_WITH_PRE_FILTER = [
+ ]
+ SCORE_PLUGINS_WITH_PRE_SCORE = [
+     "RandomScore",
++    "CoBASScore",
++    "SynergyPropScore",
++    "TetrisMemScore",
+ ]
+ 
+ def get_args():
+@@ -79,6 +88,9 @@ def get_args():
+                             help="Dimension extend method: merge, share, divide, extend, default: share")
+     parser.add_argument("-norm", "--norm-method", dest="norm_method", type=str, default="max", 
+                             help="Norm method: node, pod, max, default: max")
++    parser.add_argument("--cobas-ext-config", dest="cobas_ext_config", type=str, default="", help="CoBAS extension config path")
++    parser.add_argument("--fastreport", dest="fastreport", action="store_true", default=False, help="Enable fast O(1) cluster frag report")
++    parser.add_argument("--record-decision-timing", dest="record_decision_timing", action="store_true", default=False, help="Record per-decision monotonic timing")
+ 
+     args = parser.parse_args()
+     return args
+@@ -200,6 +212,9 @@ profiles:
+       preScore:
+         disabled:
+           - name: RandomScore
++          - name: CoBASScore
++          - name: SynergyPropScore
++          - name: TetrisMemScore
+         enabled:
+       score:
+         disabled:
+@@ -209,6 +224,9 @@ profiles:
+           - name: GpuPackingScore
+           - name: BestFitScore
+           - name: FGDScore
++          - name: CoBASScore
++          - name: SynergyPropScore
++          - name: TetrisMemScore
+           # 
+           - name: ImageLocality
+           - name: NodeAffinity
+@@ -376,6 +394,12 @@ def exp(args):
+         log_file = log_dir / ("log%s%s%s%s.log" % (LOGSEP, cluster_file.name, LOGSEP, scheduler_file.name))
+         ## start experiments
+         command = './bin/simon apply --extended-resources "gpu" -f %s --default-scheduler-config %s' % (cluster_file, scheduler_file)
++        if args.cobas_ext_config:
++            command += " --cobas-ext-config %s" % args.cobas_ext_config
++        if args.fastreport:
++            command += " --fastreport"
++        if args.record_decision_timing:
++            command += " --record-decision-timing"
+         print("    Ex:", command)
+         print("    >>:", log_file, "\n")
+         if args.execute:

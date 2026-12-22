@@ -1,0 +1,58 @@
+{
+  "split_used": "train",
+  "checks": [
+    {
+      "dataset": "pai20",
+      "boundary_type": "start",
+      "pi_cpu": 0.3962873501684116,
+      "pi_gpu": 0.41265312663591436,
+      "pi_cpu_cpu_weighted": 0.401876296270541,
+      "pi_gpu_cpu_weighted": 0.42418945576373807,
+      "n_cpu": 109586,
+      "n_gpu": 439569,
+      "abs_diff": 0.016365776467502757,
+      "ratio": 0.9603401127699625,
+      "passed": true
+    },
+    {
+      "dataset": "pai20",
+      "boundary_type": "end",
+      "pi_cpu": 0.4067747142212245,
+      "pi_gpu": 0.4144756131749711,
+      "pi_cpu_cpu_weighted": 0.41173896269228355,
+      "pi_gpu_cpu_weighted": 0.42327830765623,
+      "n_cpu": 110021,
+      "n_gpu": 438741,
+      "abs_diff": 0.007700898953746593,
+      "ratio": 0.9814201397887898,
+      "passed": true
+    },
+    {
+      "dataset": "pai20",
+      "boundary_type": "single",
+      "pi_cpu": 0.15318828156098302,
+      "pi_gpu": 0.1653769164946041,
+      "pi_cpu_cpu_weighted": 0.1536079080899211,
+      "pi_gpu_cpu_weighted": 0.1604589528778654,
+      "n_cpu": 134542,
+      "n_gpu": 463817,
+      "abs_diff": 0.012188634933621073,
+      "ratio": 0.926297846205043,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "v3p_central_allowed": true,
+  "partial_gate": true,
+  "datasets_run": [
+    "pai20"
+  ],
+  "datasets_not_run": [
+    "lingjun23"
+  ],
+  "tolerances": {
+    "max_abs_diff": 0.1,
+    "ratio_min": 0.8,
+    "ratio_max": 1.25
+  }
+}

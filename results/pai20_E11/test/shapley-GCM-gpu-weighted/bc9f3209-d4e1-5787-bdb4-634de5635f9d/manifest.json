@@ -1,0 +1,30 @@
+{
+  "arm": "shapley-GCM-gpu-weighted",
+  "dataset": "pai20",
+  "end_utc": "2026-11-27T10:22:20Z",
+  "exit_code": 0,
+  "experiment": "E11",
+  "metrics": [
+    {
+      "name": "shapley_share_G_8G96C_kinf",
+      "provenance": "observed+hypothetical-relaxation",
+      "unit": "1",
+      "value": 0.49885794990322985
+    },
+    {
+      "name": "shapley_share_C_8G96C_kinf",
+      "provenance": "observed+hypothetical-relaxation",
+      "unit": "1",
+      "value": 0.4554185888653824
+    },
+    {
+      "name": "shapley_share_M_8G96C_kinf",
+      "provenance": "observed+hypothetical-relaxation",
+      "unit": "1",
+      "value": 0.045723461231387666
+    }
+  ],
+  "run_id": "bc9f3209-d4e1-5787-bdb4-634de5635f9d",
+  "schema_version": 1,
+  "split": "test"
+}

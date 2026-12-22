@@ -1,22 +1,46 @@
-# CoBAS: reproduction artifact
+# CoBAS
 
-Code, analysis scripts, run manifests, and result summaries for the paper
+**Counterfactual Bottleneck-Aware Collaborative Scheduling for Heterogeneous GPU Clusters**
 
-> **CoBAS: Counterfactual Bottleneck-Aware Collaborative Scheduling for Heterogeneous GPU Clusters**
-> IEEE CSCWD 2027 submission.
+Research artifact for the IEEE CSCWD 2027 submission.
 
-**Status: being populated.** The files listed below are being added and checked; this README will be updated with exact commands once they are in place.
+CoBAS evaluates placements by asking how each action changes the cluster's ability to fit future requests. This repository provides the simulator changes, experiment runners, study protocols, statistical analysis and archived results.
 
-## What this repository will contain
+## Reproduce the results on CPU
 
-- **Simulator patch.** The CoBAS scoring plugin and the checked-rearrangement hook as an overlay and patch on Alibaba's Kubernetes scheduler simulator (`Open-Gpu-Share`, upstream commit `8f3d6417353c5083c6d56617f255fadd8dc306bc`), with a script that rebuilds the static `simon` binary (expected SHA-256 `52b2a6bfb832e70343da30162c09e68f3ef408dd13ef770222e0b6ced2bedc69`).
-- **Experiment runners** for every result in the paper: the FGD23 benchmark (2,010 frozen runs, the 180-run pre-registered replication, and the 3,510-run sensitivity suite), the ASI26 and PAI20 diagnosis, the corrected Spot26 replay, and the Borg19 CPU--memory replay.
-- **Pre-registrations and deviation notes** written before the corresponding runs.
-- **Analysis and reporting scripts** that recompute every table, figure, and number in the paper from run outputs, plus a checker that compares every number in the manuscript with the result files.
-- **Result summaries** (per-run metrics and aggregated statistics) so that tables and figures can be regenerated without re-running the simulations.
+Use Python 3.12 in a clean virtual environment. Run these commands from the repository root.
 
-## Reproducibility notes
+```sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/reproduce.py
+python -m pytest -q
+```
 
-- Raw cluster traces are **not** redistributed. Each trace (Alibaba ClusterData, Microsoft Philly, SenseTime Helios, Google ClusterData 2019) is downloaded from its public source under its own license.
-- Simulator runs are **not bit-reproducible**: repeating a run on a second host changed $M_1$ by up to 0.24 percentage points (median 0.02) in every policy family, including upstream FGD. Reported results use the first run of each job; the repeated pairs are included.
-- All compute ran on Linux x86_64 with Python 3.12 and Go 1.20.4.
+After dependency installation the replay and tests work offline. They require no cloud account, trace download or Go compiler. [The replay](scripts/reproduce.py) writes to `build/` and fails if a checked statistic differs from its archived value.
+
+| Step | Archived starting point | Output |
+|---|---|---|
+| E4 | [Workload × policy statistics](results_summary/fgd23_e4_workload_arm_summary.csv), covering 450 development and 1,560 confirmation runs | 13 confirmation means and 20 paired contrasts, including exact signed-rank tests and adjusted p-values |
+| E4b | [180 replication runs](results/fgd23_E4b/e4b_analysis.runs.csv) | Six-workload replication and pooled 18-workload comparisons |
+| Supplements | [Result JSON files](results) for 11 analyses | Reconstructed summary checked against [the reference](results_summary/supplement_summary.json) |
+| Figures | [Frozen statistics](results_summary/master_summary.json), curves and reconstructed supplements | Three quantitative figures in PNG and PDF under `build/figures/` |
+
+The replay starts with seed-averaged records for E4, individual run metrics for E4b and analysis outputs for E4x. The E4x summaries cover 3,510 sensitivity runs. Raw production traces and full simulation logs are excluded. To generate new records, follow the [build and experiment guide](docs/EXPERIMENTS.md).
+
+## Interpreting the benchmark
+
+On the 12 prespecified workloads, mean high-load GPU allocation was 93.84% for FGD-online, 94.03% for CoBAS-k16 and 94.23% for CoBAS-R. The two overall paired comparisons against FGD-online had two-sided p-values of 0.233 and 0.110. Improvements varied by workload family. The [replication analysis](results/fgd23_E4b/e4b_analysis.json) reports results for six additional workloads separately.
+
+![FGD23 arrival curves, paired gains by workload family and mean high-load allocation by policy](docs/fig2_fgd_main_ablation.png)
+
+The build script checks the frozen simulator binary. Matching binaries still produced small differences across hosts. Of 52 repeated jobs, 35 differed, with a maximum absolute difference of 0.2429 percentage points. See the [repeat measurements](results/fgd23_E4x/repeat_runs.json) and [deviation record](DEVIATION_E4X_REPRO.md). For Spot26 use the [corrected replay](results/spot26_E5fixed/spot26_fixed.json) described in the [correction note](DEVIATION_SPOT26.md).
+
+## Code and evidence
+
+- [Scoring model](spec/ref/cobas_ref.py), [configuration](spec/cobas_defaults.yaml), [Go overlay](go/fgd-overlay) and [patch](go/patches)
+- [Experiment runners](src/multitrace), [FGD analysis](src/multitrace/fgd), [reporting scripts](src/multitrace/report) and [tests](tests)
+- [Replication protocol](PREREG_E4B.md), [sensitivity protocol](PREREG_E4X.md), [Borg replay](PREREG_BORG_E9V2.md), [coarsening](PREREG_COARSEN.md), [stratification](PREREG_E1BS.md), [attribution](PREREG_SHAPLEY.md) and [relaxation analysis](PREREG_UNLOCK.md)
+
+Original study records are in Chinese. The public copy normalizes host labels, storage aliases and result paths. Numerical results are unchanged.

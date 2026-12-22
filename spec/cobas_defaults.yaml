@@ -1,0 +1,93 @@
+schema_version: 1
+tie_break:
+  tie_atol: 1.0e-12
+  node_order: "utf8_asc"
+conformance:
+  rel_tol: 1.0e-9
+  zero_abs_tol: 1.0e-12
+  generator_seed: 20261124
+datasets:
+  fgd23:
+    dims: ["gpu_milli", "cpu"]
+    hard_filter_mem: true
+    actions: ["place", "relocate", "repack", "no_op"]
+    w_hat_mode: "unit_static"
+    default_params:
+      depth_k: 16
+      eta: 1.0
+      lambda_pods: 0.05
+      lambda_cores: 0.0
+      lambda_gpus: 0.0
+      nu_pre: 1.0
+      kappa_q: 0.0
+      rho_budget: 0.02
+      max_moves_per_fail_b: 4
+      cand_nodes_k: 16
+  asi26:
+    dims: ["gpu", "cpu"]
+    hard_filter_mem: false
+    actions: ["place", "relocate", "repack", "preempt", "no_op"]
+    w_hat_mode: "unit_static"
+    default_params:
+      depth_k: null
+      eta: 1.0
+      lambda_pods: 0.0
+      nu_pre: 1.0
+  pai20:
+    dims: ["gpu_milli", "cpu"]
+    hard_filter_mem: true
+    actions: ["place", "relocate", "repack", "wait"]
+    w_hat_mode: "past_only_predictor"
+    default_params:
+      depth_k: 16
+      eta: 1.0
+      lambda_pods: 0.05
+      nu_pre: 0.0
+  spot26:
+    dims: ["gpu_milli", "cpu"]
+    hard_filter_mem: false
+    actions: ["place", "repack", "preempt", "wait"]
+    w_hat_mode: "past_only_predictor"
+    default_params:
+      depth_k: 16
+      eta: 1.0
+      lambda_pods: 0.05
+      nu_pre: 1.0
+  lingjun23:
+    dims: ["gpu_milli", "cpu"]
+    hard_filter_mem: true
+    topo_enabled: true
+    actions: ["place", "relocate", "repack", "wait"]
+    w_hat_mode: "unit_static"
+    default_params:
+      depth_k: 16
+      eta: 1.0
+  helios:
+    dims: ["gpu"]
+    hard_filter_mem: false
+    actions: ["wait", "backfill"]
+    w_hat_mode: "past_only_predictor"
+    default_params:
+      depth_k: 16
+      eta: 0.0
+      kappa_q: 0.25
+  philly:
+    dims: ["gpu"]
+    hard_filter_mem: false
+    actions: ["place", "wait"]
+    w_hat_mode: "unit_static"
+    default_params:
+      depth_k: 16
+      eta: 1.0
+  borg19:
+    dims: ["cpu", "mem"]
+    hard_filter_mem: true
+    actions: ["place", "relocate", "preempt", "wait"]
+    w_hat_mode: "past_only_predictor"
+    default_params:
+      depth_k: 16
+      eta: 1.0
+  xmaas26:
+    dims: []
+    unsupported_all_node_actions: true
+    actions: []

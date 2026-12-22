@@ -1,0 +1,954 @@
+{
+  "dataset": "pai20",
+  "experiment": "E11",
+  "prereg": "PREREG_SHAPLEY.md",
+  "players": [
+    "G",
+    "C",
+    "M"
+  ],
+  "weighting": "GPUs (sum over TEST snapshots of usable GPUs on GPU hosts)",
+  "provenance": "observed state + hypothetical-relaxation",
+  "n_test_snapshots": 70,
+  "n_instances_valid": 4865010,
+  "regression_gate": {
+    "status": "checked",
+    "max_abs_diff_vs_master_summary": 0.0,
+    "pass": true
+  },
+  "primary_probe": "8G_96C",
+  "by_probe": {
+    "1G_6C": {
+      "primary_label": "kinf",
+      "n_test_units": 70,
+      "gate": {
+        "efficiency_residual_rel_max": 1.4634806773934403e-16,
+        "monotone_violations": 0,
+        "pass": true
+      },
+      "primary_summary": {
+        "players": [
+          "G",
+          "C",
+          "M"
+        ],
+        "v_none_relaxed": 254421.0,
+        "v_all_relaxed": 273646.0,
+        "trapped": 19225.0,
+        "coalition_values": {
+          "none": 254421.0,
+          "G": 268863.07,
+          "C": 256339.0,
+          "G+C": 271770.85,
+          "M": 255109.0,
+          "G+M": 269771.32,
+          "C+M": 257586.0,
+          "G+C+M": 273646.0
+        },
+        "shapley": {
+          "G": 15183.051666666666,
+          "C": 2828.3566666666593,
+          "M": 1213.5916666666744
+        },
+        "shapley_share": {
+          "G": 0.7897556133506719,
+          "C": 0.1471186822713477,
+          "M": 0.06312570437798047
+        },
+        "band_lo": {
+          "G": 14442.070000000007,
+          "C": 1918.0,
+          "M": 688.0
+        },
+        "band_hi": {
+          "G": 16060.0,
+          "C": 3874.679999999993,
+          "M": 1875.1500000000233
+        },
+        "band_lo_share": {
+          "G": 0.7512130039011707,
+          "C": 0.09976592977893368,
+          "M": 0.035786736020806245
+        },
+        "band_hi_share": {
+          "G": 0.835370611183355,
+          "C": 0.20154382314694372,
+          "M": 0.09753706111833671
+        },
+        "band_lo_prefix": {
+          "G": "none",
+          "C": "none",
+          "M": "none"
+        },
+        "band_hi_prefix": {
+          "G": "C+M",
+          "C": "G+M",
+          "M": "G+C"
+        },
+        "harsanyi": {
+          "G": 14442.070000000007,
+          "C": 1918.0,
+          "G+C": 989.7799999999697,
+          "M": 688.0,
+          "G+M": 220.25,
+          "C+M": 559.0,
+          "G+C+M": 407.9000000000233
+        },
+        "efficiency_residual_rel": 0.0,
+        "monotone_violations": 0
+      },
+      "top_by_spec": {
+        "k1": "G",
+        "kinf": "G"
+      },
+      "top": "G",
+      "second": "C",
+      "share_gap_top_minus_second": 0.6426369310793242,
+      "criterion1_same_top_across_family": true,
+      "criterion2_frac_units_same_top": 1.0,
+      "criterion2_pass": true,
+      "criterion3_block_bootstrap": {
+        "n_blocks": 14,
+        "n_boot": 2000,
+        "ci95_lo": 0.5786742562653957,
+        "ci95_hi": 0.7011357409028078,
+        "excludes_zero": true
+      },
+      "criterion3_pass": true,
+      "stable": true,
+      "replication_top": null,
+      "robust": false,
+      "band_width_share": {
+        "G": 0.08415760728218424,
+        "C": 0.10177789336801003,
+        "M": 0.061750325097530465
+      },
+      "band_midpoint_share": {
+        "G": 0.7932918075422628,
+        "C": 0.1506548764629387,
+        "M": 0.06666189856957147
+      },
+      "negative_A_order_irrelevant": false,
+      "negative_B_shapley_equals_midpoint": true,
+      "negative_C_no_stable_dominant": false,
+      "verdict": "STABLE|NEG_B",
+      "summary_k1": {
+        "players": [
+          "G",
+          "C",
+          "M"
+        ],
+        "v_none_relaxed": 92973.0,
+        "v_all_relaxed": 99187.6,
+        "trapped": 6214.600000000006,
+        "coalition_values": {
+          "none": 92973.0,
+          "G": 97900.91,
+          "C": 93652.0,
+          "G+C": 98734.94999999998,
+          "M": 93144.0,
+          "G+M": 98089.51,
+          "C+M": 94020.0,
+          "G+C+M": 99187.6
+        },
+        "shapley": {
+          "G": 5036.579999999999,
+          "C": 877.3700000000001,
+          "M": 300.6500000000063
+        },
+        "shapley_share": {
+          "G": 0.8104431500016082,
+          "C": 0.14117883693238492,
+          "M": 0.04837801306600682
+        },
+        "band_lo": {
+          "G": 4927.9100000000035,
+          "C": 679.0,
+          "M": 171.0
+        },
+        "band_hi": {
+          "G": 5167.600000000006,
+          "C": 1098.090000000011,
+          "M": 452.6500000000233
+        },
+        "band_lo_share": {
+          "G": 0.7929569079264955,
+          "C": 0.10925884208154979,
+          "M": 0.027515849773114897
+        },
+        "band_hi_share": {
+          "G": 0.8315257619154894,
+          "C": 0.17669520162198854,
+          "M": 0.07283654619766725
+        },
+        "band_lo_prefix": {
+          "G": "none",
+          "C": "none",
+          "M": "none"
+        },
+        "band_hi_prefix": {
+          "G": "C+M",
+          "C": "G+M",
+          "M": "G+C"
+        },
+        "harsanyi": {
+          "G": 4927.9100000000035,
+          "C": 679.0,
+          "G+C": 155.03999999997905,
+          "M": 171.0,
+          "G+M": 17.59999999999127,
+          "C+M": 197.0,
+          "G+C+M": 67.05000000003201
+        },
+        "efficiency_residual_rel": 1.4634806773934403e-16,
+        "monotone_violations": 0
+      }
+    },
+    "1G_12C": {
+      "primary_label": "kinf",
+      "n_test_units": 70,
+      "gate": {
+        "efficiency_residual_rel_max": 1.3119099641879344e-16,
+        "monotone_violations": 0,
+        "pass": true
+      },
+      "primary_summary": {
+        "players": [
+          "G",
+          "C",
+          "M"
+        ],
+        "v_none_relaxed": 241922.0,
+        "v_all_relaxed": 273646.0,
+        "trapped": 31724.0,
+        "coalition_values": {
+          "none": 241922.0,
+          "G": 252202.3299999999,
+          "C": 256339.0,
+          "G+C": 271770.85,
+          "M": 242269.0,
+          "G+M": 252583.2299999999,
+          "C+M": 257586.0,
+          "G+C+M": 273646.0
+        },
+        "shapley": {
+          "G": 13071.123333333278,
+          "C": 17640.84333333338,
+          "M": 1012.03333333334
+        },
+        "shapley_share": {
+          "G": 0.41202633127390237,
+          "C": 0.5560724793006362,
+          "M": 0.03190118942546148
+        },
+        "band_lo": {
+          "G": 10280.3299999999,
+          "C": 14417.0,
+          "M": 347.0
+        },
+        "band_hi": {
+          "G": 16060.0,
+          "C": 21062.770000000106,
+          "M": 1875.1500000000233
+        },
+        "band_lo_share": {
+          "G": 0.3240552893708202,
+          "C": 0.4544508889169083,
+          "M": 0.010938091035178414
+        },
+        "band_hi_share": {
+          "G": 0.5062413314840499,
+          "C": 0.6639380279914294,
+          "M": 0.05910824612280997
+        },
+        "band_lo_prefix": {
+          "G": "none",
+          "C": "none",
+          "M": "none"
+        },
+        "band_hi_prefix": {
+          "G": "C+M",
+          "C": "G+M",
+          "M": "G+C"
+        },
+        "harsanyi": {
+          "G": 10280.3299999999,
+          "C": 14417.0,
+          "G+C": 5151.520000000077,
+          "M": 347.0,
+          "G+M": 33.89999999999418,
+          "C+M": 900.0,
+          "G+C+M": 594.2500000000291
+        },
+        "efficiency_residual_rel": 0.0,
+        "monotone_violations": 0
+      },
+      "top_by_spec": {
+        "k1": "G",
+        "kinf": "C"
+      },
+      "top": "C",
+      "second": "G",
+      "share_gap_top_minus_second": 0.1440461480267338,
+      "criterion1_same_top_across_family": false,
+      "criterion2_frac_units_same_top": 0.7285714285714285,
+      "criterion2_pass": false,
+      "criterion3_block_bootstrap": {
+        "n_blocks": 14,
+        "n_boot": 2000,
+        "ci95_lo": 0.07726022052873228,
+        "ci95_hi": 0.20844151203058983,
+        "excludes_zero": true
+      },
+      "criterion3_pass": true,
+      "stable": false,
+      "replication_top": null,
+      "robust": false,
+      "band_width_share": {
+        "G": 0.18218604211322975,
+        "C": 0.2094871390745211,
+        "M": 0.048170155087631554
+      },
+      "band_midpoint_share": {
+        "G": 0.41514831042743505,
+        "C": 0.5591944584541688,
+        "M": 0.03502316857899419
+      },
+      "negative_A_order_irrelevant": false,
+      "negative_B_shapley_equals_midpoint": true,
+      "negative_C_no_stable_dominant": true,
+      "verdict": "NOT_STABLE|NEG_B|NEG_C",
+      "summary_k1": {
+        "players": [
+          "G",
+          "C",
+          "M"
+        ],
+        "v_none_relaxed": 92255.0,
+        "v_all_relaxed": 99187.6,
+        "trapped": 6932.600000000006,
+        "coalition_values": {
+          "none": 92255.0,
+          "G": 97052.26000000001,
+          "C": 93652.0,
+          "G+C": 98734.94999999998,
+          "M": 92376.0,
+          "G+M": 97180.46,
+          "C+M": 94020.0,
+          "G+C+M": 99187.6
+        },
+        "shapley": {
+          "G": 4969.521666666669,
+          "C": 1689.1616666666619,
+          "M": 273.9166666666739
+        },
+        "shapley_share": {
+          "G": 0.7168337516468085,
+          "C": 0.24365485772533543,
+          "M": 0.03951139062785588
+        },
+        "band_lo": {
+          "G": 4797.260000000009,
+          "C": 1397.0,
+          "M": 121.0
+        },
+        "band_hi": {
+          "G": 5167.600000000006,
+          "C": 2007.1399999999994,
+          "M": 452.6500000000233
+        },
+        "band_lo_share": {
+          "G": 0.6919856907942193,
+          "C": 0.2015116983527102,
+          "M": 0.01745376914865994
+        },
+        "band_hi_share": {
+          "G": 0.7454057640712001,
+          "C": 0.2895219686697628,
+          "M": 0.06529296367885395
+        },
+        "band_lo_prefix": {
+          "G": "none",
+          "C": "none",
+          "M": "none"
+        },
+        "band_hi_prefix": {
+          "G": "C+M",
+          "C": "G+M",
+          "M": "G+C"
+        },
+        "harsanyi": {
+          "G": 4797.260000000009,
+          "C": 1397.0,
+          "G+C": 285.6899999999732,
+          "M": 121.0,
+          "G+M": 7.19999999999709,
+          "C+M": 247.0,
+          "G+C+M": 77.4500000000262
+        },
+        "efficiency_residual_rel": 1.3119099641879344e-16,
+        "monotone_violations": 0
+      }
+    },
+    "2G_24C": {
+      "primary_label": "kinf",
+      "n_test_units": 70,
+      "gate": {
+        "efficiency_residual_rel_max": 1.8427829563829353e-16,
+        "monotone_violations": 0,
+        "pass": true
+      },
+      "primary_summary": {
+        "players": [
+          "G",
+          "C",
+          "M"
+        ],
+        "v_none_relaxed": 208236.0,
+        "v_all_relaxed": 273646.0,
+        "trapped": 65410.0,
+        "coalition_values": {
+          "none": 208236.0,
+          "G": 241797.18000000005,
+          "C": 223200.0,
+          "G+C": 270786.9500000001,
+          "M": 208474.0,
+          "G+M": 242149.2800000001,
+          "C+M": 224248.0,
+          "G+C+M": 273646.0
+        },
+        "shapley": {
+          "G": 41196.76500000005,
+          "C": 22947.53499999998,
+          "M": 1265.699999999963
+        },
+        "shapley_share": {
+          "G": 0.6298236508179185,
+          "C": 0.3508260969270751,
+          "M": 0.019350252255006313
+        },
+        "band_lo": {
+          "G": 33561.18000000005,
+          "C": 14964.0,
+          "M": 238.0
+        },
+        "band_hi": {
+          "G": 49398.0,
+          "C": 31496.719999999914,
+          "M": 2859.049999999872
+        },
+        "band_lo_share": {
+          "G": 0.5130894358660764,
+          "C": 0.22877235896651887,
+          "M": 0.0036385873719614738
+        },
+        "band_hi_share": {
+          "G": 0.7552056260510626,
+          "C": 0.4815275951689331,
+          "M": 0.04370967741935288
+        },
+        "band_lo_prefix": {
+          "G": "none",
+          "C": "none",
+          "M": "none"
+        },
+        "band_hi_prefix": {
+          "G": "C+M",
+          "C": "G+M",
+          "M": "G+C"
+        },
+        "harsanyi": {
+          "G": 33561.18000000005,
+          "C": 14964.0,
+          "G+C": 14025.770000000077,
+          "M": 238.0,
+          "G+M": 114.10000000003492,
+          "C+M": 810.0,
+          "G+C+M": 1696.949999999837
+        },
+        "efficiency_residual_rel": 1.1123616594073424e-16,
+        "monotone_violations": 0
+      },
+      "top_by_spec": {
+        "k1": "G",
+        "kinf": "G"
+      },
+      "top": "G",
+      "second": "C",
+      "share_gap_top_minus_second": 0.2789975538908434,
+      "criterion1_same_top_across_family": true,
+      "criterion2_frac_units_same_top": 0.9571428571428572,
+      "criterion2_pass": true,
+      "criterion3_block_bootstrap": {
+        "n_blocks": 14,
+        "n_boot": 2000,
+        "ci95_lo": 0.222448887385424,
+        "ci95_hi": 0.3356777415925503,
+        "excludes_zero": true
+      },
+      "criterion3_pass": true,
+      "stable": true,
+      "replication_top": null,
+      "robust": false,
+      "band_width_share": {
+        "G": 0.2421161901849862,
+        "C": 0.25275523620241425,
+        "M": 0.04007109004739141
+      },
+      "band_midpoint_share": {
+        "G": 0.6341475309585695,
+        "C": 0.355149977067726,
+        "M": 0.023674132395657178
+      },
+      "negative_A_order_irrelevant": false,
+      "negative_B_shapley_equals_midpoint": true,
+      "negative_C_no_stable_dominant": false,
+      "verdict": "STABLE|NEG_B",
+      "summary_k1": {
+        "players": [
+          "G",
+          "C",
+          "M"
+        ],
+        "v_none_relaxed": 134406.0,
+        "v_all_relaxed": 173889.52999999997,
+        "trapped": 39483.52999999997,
+        "coalition_values": {
+          "none": 134406.0,
+          "G": 165174.68000000002,
+          "C": 139030.0,
+          "G+C": 172511.98000000004,
+          "M": 134566.0,
+          "G+M": 165382.18000000005,
+          "C+M": 139746.0,
+          "G+C+M": 173889.52999999997
+        },
+        "shapley": {
+          "G": 32353.76333333334,
+          "C": 6463.3333333333085,
+          "M": 666.4333333333149
+        },
+        "shapley_share": {
+          "G": 0.8194242848431578,
+          "C": 0.16369694739384533,
+          "M": 0.01687876776299676
+        },
+        "band_lo": {
+          "G": 30768.680000000022,
+          "C": 4624.0,
+          "M": 160.0
+        },
+        "band_hi": {
+          "G": 34143.52999999997,
+          "C": 8507.349999999919,
+          "M": 1377.5499999999302
+        },
+        "band_lo_share": {
+          "G": 0.7792788537397757,
+          "C": 0.11711212244700521,
+          "M": 0.004052322576020942
+        },
+        "band_hi_share": {
+          "G": 0.8647537340253011,
+          "C": 0.2154657904194464,
+          "M": 0.03488923102873353
+        },
+        "band_lo_prefix": {
+          "G": "none",
+          "C": "none",
+          "M": "none"
+        },
+        "band_hi_prefix": {
+          "G": "C+M",
+          "C": "G+M",
+          "M": "G+C"
+        },
+        "harsanyi": {
+          "G": 30768.680000000022,
+          "C": 4624.0,
+          "G+C": 2713.3000000000175,
+          "M": 160.0,
+          "G+M": 47.500000000029104,
+          "C+M": 556.0,
+          "G+C+M": 614.049999999901
+        },
+        "efficiency_residual_rel": 1.8427829563829353e-16,
+        "monotone_violations": 0
+      }
+    },
+    "4G_48C": {
+      "primary_label": "kinf",
+      "n_test_units": 70,
+      "gate": {
+        "efficiency_residual_rel_max": 0.0,
+        "monotone_violations": 0,
+        "pass": true
+      },
+      "primary_summary": {
+        "players": [
+          "G",
+          "C",
+          "M"
+        ],
+        "v_none_relaxed": 99496.0,
+        "v_all_relaxed": 273646.0,
+        "trapped": 174150.0,
+        "coalition_values": {
+          "none": 99496.0,
+          "G": 205934.99999999994,
+          "C": 116268.0,
+          "G+C": 266992.06999999995,
+          "M": 99604.0,
+          "G+M": 206235.27,
+          "C+M": 116768.0,
+          "G+C+M": 273646.0
+        },
+        "shapley": {
+          "G": 130664.88999999996,
+          "C": 41097.755000000005,
+          "M": 2387.355000000025
+        },
+        "shapley_share": {
+          "G": 0.750300832615561,
+          "C": 0.23599055412001152,
+          "M": 0.013708613264427362
+        },
+        "band_lo": {
+          "G": 106438.99999999994,
+          "C": 16772.0,
+          "M": 108.0
+        },
+        "band_hi": {
+          "G": 156878.0,
+          "C": 67410.73000000001,
+          "M": 6653.930000000051
+        },
+        "band_lo_share": {
+          "G": 0.6111915015790982,
+          "C": 0.09630778064886591,
+          "M": 0.00062015503875969
+        },
+        "band_hi_share": {
+          "G": 0.9008211312087281,
+          "C": 0.3870842951478611,
+          "M": 0.03820803904679903
+        },
+        "band_lo_prefix": {
+          "G": "none",
+          "C": "none",
+          "M": "none"
+        },
+        "band_hi_prefix": {
+          "G": "C+M",
+          "C": "G+M",
+          "M": "G+C"
+        },
+        "harsanyi": {
+          "G": 106438.99999999994,
+          "C": 16772.0,
+          "G+C": 44285.07000000001,
+          "M": 108.0,
+          "G+M": 192.27000000004773,
+          "C+M": 392.0,
+          "G+C+M": 5961.6600000000035
+        },
+        "efficiency_residual_rel": 0.0,
+        "monotone_violations": 0
+      },
+      "top_by_spec": {
+        "k1": "G",
+        "kinf": "G"
+      },
+      "top": "G",
+      "second": "C",
+      "share_gap_top_minus_second": 0.5143102784955496,
+      "criterion1_same_top_across_family": true,
+      "criterion2_frac_units_same_top": 1.0,
+      "criterion2_pass": true,
+      "criterion3_block_bootstrap": {
+        "n_blocks": 14,
+        "n_boot": 2000,
+        "ci95_lo": 0.4881834308754876,
+        "ci95_hi": 0.5391238650069965,
+        "excludes_zero": true
+      },
+      "criterion3_pass": true,
+      "stable": true,
+      "replication_top": null,
+      "robust": false,
+      "band_width_share": {
+        "G": 0.2896296296296299,
+        "C": 0.29077651449899516,
+        "M": 0.03758788400803934
+      },
+      "band_midpoint_share": {
+        "G": 0.7560063163939131,
+        "C": 0.2416960378983635,
+        "M": 0.019414097042779358
+      },
+      "negative_A_order_irrelevant": false,
+      "negative_B_shapley_equals_midpoint": true,
+      "negative_C_no_stable_dominant": false,
+      "verdict": "STABLE|NEG_B",
+      "summary_k1": {
+        "players": [
+          "G",
+          "C",
+          "M"
+        ],
+        "v_none_relaxed": 69972.0,
+        "v_all_relaxed": 221989.94999999995,
+        "trapped": 152017.94999999995,
+        "coalition_values": {
+          "none": 69972.0,
+          "G": 176410.99999999997,
+          "C": 78656.0,
+          "G+C": 216526.9700000001,
+          "M": 70080.0,
+          "G+M": 176711.27000000002,
+          "C+M": 79156.0,
+          "G+C+M": 221989.94999999995
+        },
+        "shapley": {
+          "G": 123841.35666666666,
+          "C": 26186.221666666665,
+          "M": 1990.3716666666296
+        },
+        "shapley_share": {
+          "G": 0.8146495638618116,
+          "C": 0.17225743188002912,
+          "M": 0.013093004258159185
+        },
+        "band_lo": {
+          "G": 106438.99999999997,
+          "C": 8684.0,
+          "M": 108.0
+        },
+        "band_hi": {
+          "G": 142833.94999999995,
+          "C": 45278.679999999935,
+          "M": 5462.979999999865
+        },
+        "band_lo_share": {
+          "G": 0.700173893938183,
+          "C": 0.057124832955581906,
+          "M": 0.0007104424181486465
+        },
+        "band_hi_share": {
+          "G": 0.9395860817752114,
+          "C": 0.2978508787942473,
+          "M": 0.03593641408794071
+        },
+        "band_lo_prefix": {
+          "G": "none",
+          "C": "none",
+          "M": "none"
+        },
+        "band_hi_prefix": {
+          "G": "C+M",
+          "C": "G+M",
+          "M": "G+C"
+        },
+        "harsanyi": {
+          "G": 106438.99999999997,
+          "C": 8684.0,
+          "G+C": 31431.970000000118,
+          "M": 108.0,
+          "G+M": 192.27000000004773,
+          "C+M": 392.0,
+          "G+C+M": 4770.709999999817
+        },
+        "efficiency_residual_rel": 0.0,
+        "monotone_violations": 0
+      }
+    },
+    "8G_96C": {
+      "primary_label": "kinf",
+      "n_test_units": 70,
+      "gate": {
+        "efficiency_residual_rel_max": 0.0,
+        "monotone_violations": 0,
+        "pass": true
+      },
+      "primary_summary": {
+        "players": [
+          "G",
+          "C",
+          "M"
+        ],
+        "v_none_relaxed": 59048.0,
+        "v_all_relaxed": 273646.0,
+        "trapped": 214598.0,
+        "coalition_values": {
+          "none": 59048.0,
+          "G": 84546.0,
+          "C": 75224.0,
+          "G+C": 244209.51,
+          "M": 59048.0,
+          "G+M": 84546.0,
+          "C+M": 75224.0,
+          "G+C+M": 273646.0
+        },
+        "shapley": {
+          "G": 107053.91833333332,
+          "C": 97731.91833333333,
+          "M": 9812.16333333333
+        },
+        "shapley_share": {
+          "G": 0.49885794990322985,
+          "C": 0.4554185888653824,
+          "M": 0.045723461231387666
+        },
+        "band_lo": {
+          "G": 25498.0,
+          "C": 16176.0,
+          "M": 0.0
+        },
+        "band_hi": {
+          "G": 198422.0,
+          "C": 189100.0,
+          "M": 29436.48999999999
+        },
+        "band_lo_share": {
+          "G": 0.11881750994883457,
+          "C": 0.07537814891098706,
+          "M": 0.0
+        },
+        "band_hi_share": {
+          "G": 0.924621851089013,
+          "C": 0.8811824900511654,
+          "M": 0.13717038369416298
+        },
+        "band_lo_prefix": {
+          "G": "none",
+          "C": "none",
+          "M": "none"
+        },
+        "band_hi_prefix": {
+          "G": "C+M",
+          "C": "G+M",
+          "M": "G+C"
+        },
+        "harsanyi": {
+          "G": 25498.0,
+          "C": 16176.0,
+          "G+C": 143487.51,
+          "M": 0.0,
+          "G+M": 0.0,
+          "C+M": 0.0,
+          "G+C+M": 29436.48999999999
+        },
+        "efficiency_residual_rel": 0.0,
+        "monotone_violations": 0
+      },
+      "top_by_spec": {
+        "k1": "G",
+        "kinf": "G"
+      },
+      "top": "G",
+      "second": "C",
+      "share_gap_top_minus_second": 0.04343936103784744,
+      "criterion1_same_top_across_family": true,
+      "criterion2_frac_units_same_top": 0.7714285714285715,
+      "criterion2_pass": false,
+      "criterion3_block_bootstrap": {
+        "n_blocks": 14,
+        "n_boot": 2000,
+        "ci95_lo": 0.021540686886407718,
+        "ci95_hi": 0.06163776488258237,
+        "excludes_zero": true
+      },
+      "criterion3_pass": true,
+      "stable": false,
+      "replication_top": null,
+      "robust": false,
+      "band_width_share": {
+        "G": 0.8058043411401784,
+        "C": 0.8058043411401784,
+        "M": 0.13717038369416298
+      },
+      "band_midpoint_share": {
+        "G": 0.5217196805189238,
+        "C": 0.47828031948107624,
+        "M": 0.06858519184708149
+      },
+      "negative_A_order_irrelevant": false,
+      "negative_B_shapley_equals_midpoint": false,
+      "negative_C_no_stable_dominant": false,
+      "verdict": "NOT_STABLE",
+      "summary_k1": {
+        "players": [
+          "G",
+          "C",
+          "M"
+        ],
+        "v_none_relaxed": 59048.0,
+        "v_all_relaxed": 273646.0,
+        "trapped": 214598.0,
+        "coalition_values": {
+          "none": 59048.0,
+          "G": 84546.0,
+          "C": 75224.0,
+          "G+C": 244209.51,
+          "M": 59048.0,
+          "G+M": 84546.0,
+          "C+M": 75224.0,
+          "G+C+M": 273646.0
+        },
+        "shapley": {
+          "G": 107053.91833333332,
+          "C": 97731.91833333333,
+          "M": 9812.16333333333
+        },
+        "shapley_share": {
+          "G": 0.49885794990322985,
+          "C": 0.4554185888653824,
+          "M": 0.045723461231387666
+        },
+        "band_lo": {
+          "G": 25498.0,
+          "C": 16176.0,
+          "M": 0.0
+        },
+        "band_hi": {
+          "G": 198422.0,
+          "C": 189100.0,
+          "M": 29436.48999999999
+        },
+        "band_lo_share": {
+          "G": 0.11881750994883457,
+          "C": 0.07537814891098706,
+          "M": 0.0
+        },
+        "band_hi_share": {
+          "G": 0.924621851089013,
+          "C": 0.8811824900511654,
+          "M": 0.13717038369416298
+        },
+        "band_lo_prefix": {
+          "G": "none",
+          "C": "none",
+          "M": "none"
+        },
+        "band_hi_prefix": {
+          "G": "C+M",
+          "C": "G+M",
+          "M": "G+C"
+        },
+        "harsanyi": {
+          "G": 25498.0,
+          "C": 16176.0,
+          "G+C": 143487.51,
+          "M": 0.0,
+          "G+M": 0.0,
+          "C+M": 0.0,
+          "G+C+M": 29436.48999999999
+        },
+        "efficiency_residual_rel": 0.0,
+        "monotone_violations": 0
+      }
+    }
+  },
+  "gate_pass": true,
+  "elapsed_s": 5.67
+}
